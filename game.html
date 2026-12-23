@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#eceefb">
+<title>PlayDuel</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="screen" id="screen">
+  <header class="gtop">
+    <button class="icon-btn" id="backBtn" aria-label="Back to games">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="gtitle-wrap"><b id="gname">Game</b><span id="gmode">vs Computer</span></div>
+    <button class="icon-btn" id="menuBtn" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+    </button>
+  </header>
+
+  <div class="players">
+    <div class="pchip" id="p0">
+      <div class="pav" id="av0">🦊</div>
+      <div class="pmeta"><div class="pname" id="nm0">You</div><div class="plabel" id="lb0"></div></div>
+      <div class="pscore" id="sc0"></div>
+    </div>
+    <div class="pchip" id="p1">
+      <div class="pav" id="av1">🤖</div>
+      <div class="pmeta"><div class="pname" id="nm1">Computer</div><div class="plabel" id="lb1"></div></div>
+      <div class="pscore" id="sc1"></div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+  <div class="statusbar"><div class="status" id="status"></div></div>
+
+  <!-- mode chooser -->
+  <div class="overlay" id="modeOv" hidden>
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="tile" id="modeTile"></div>
+        <div><h2 id="modeTitle">Game</h2><p class="sub" id="modeTag"></p></div>
+      </div>
+      <p class="howtxt" id="modeHow"></p>
+      <div class="field-row">
+        <div class="field"><label for="yourName">Your name</label><input id="yourName" maxlength="14" autocomplete="off" spellcheck="false"></div>
+        <div class="field"><label for="rivalName">Rival's name</label><input id="rivalName" maxlength="14" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <button class="opt primary" id="optAi">
+        <div class="oic">🤖</div><div><b>Play vs Computer</b><span>Instant game, computer takes the other side</span></div><span class="chev">›</span>
+      </button>
+      <button class="opt" id="optPass">
+        <div class="oic">🤝</div><div><b>Pass &amp; Play</b><span>One phone — hand it over after every turn</span></div><span class="chev">›</span>
+      </button>
+      <button class="opt" id="optLink">
+        <div class="oic">🔗</div><div><b>Challenge a friend</b><span>Send a turn link in any chat app, no sign-up</span></div><span class="chev">›</span>
+      </button>
+      <button class="btn ghost sm" id="modeCancel" hidden style="margin-top:10px">Cancel</button>
+    </div>
+  </div>
+
+  <!-- pass the device -->
+  <div class="overlay center" id="passOv" hidden>
+    <div class="sheet pass-card">
+      <div class="big-av" id="passAv">🦊</div>
+      <h2 id="passTitle">Pass the phone</h2>
+      <p id="passSub">Hand the device over — the board stays hidden until they tap.</p>
+      <button class="btn primary" id="passBtn">I'm ready — let's play</button>
+    </div>
+  </div>
+
+  <!-- share turn link -->
+  <div class="overlay" id="shareOv" hidden>
+    <div class="sheet share-card">
+      <div class="sheet-head">
+        <div class="tile" style="background:#eef0fb;font-size:26px">🔗</div>
+        <div><h2 id="shareTitle">Send your move</h2><p class="sub" id="shareSub"></p></div>
+      </div>
+      <div class="link-box" id="shareLink"></div>
+      <div class="share-grid">
+        <button class="btn primary" id="shareBtn" style="grid-column:1/-1">📤 Share link</button>
+        <button class="btn" id="copyBtn">📋 Copy link</button>
+        <button class="btn" id="shareDoneBtn">✓ Done for now</button>
+        <button class="btn ghost sm" id="waBtn">WhatsApp</button>
+        <button class="btn ghost sm" id="smsBtn">SMS</button>
+      </div>
+      <p class="share-note">Whoever opens the link is up next. When they finish their turn, PlayDuel hands them a link to send back to you.</p>
+    </div>
+  </div>
+
+  <!-- waiting for reply -->
+  <div class="overlay center" id="awaitOv" hidden>
+    <div class="sheet await-card">
+      <span class="hourglass">⏳</span>
+      <h2 id="awaitTitle">Waiting for your rival</h2>
+      <p id="awaitText"></p>
+      <button class="btn primary" id="awaitCopy">📋 Copy my link again</button>
+      <div class="btn-row">
+        <button class="btn ghost" id="awaitShare">📤 Share again</button>
+        <button class="btn ghost" id="awaitHome">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- result -->
+  <div class="overlay center" id="resultOv" hidden>
+    <div class="sheet result-card">
+      <canvas id="confetti"></canvas>
+      <span class="trophy" id="resTrophy">🏆</span>
+      <h2 id="resTitle">You win!</h2>
+      <p class="rsub" id="resSub"></p>
+      <button class="btn primary" id="rematchBtn">↻ Play again</button>
+      <div class="btn-row">
+        <button class="btn ghost" id="resChange">Change mode</button>
+        <button class="btn ghost" id="resHome">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/core.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>

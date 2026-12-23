@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eceefb">
+<meta name="description" content="PlayDuel — 7 messenger-style mini-games you play with friends: Cup Pong, Archery, Darts, Mini Golf, Sea Battle, Mancala and Basketball.">
+<title>PlayDuel — Mini-games with friends</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="hub">
+  <header class="hub-top">
+    <div class="brand-mark"><img src="icons/mark.svg" alt=""></div>
+    <div class="brand">
+      <h1>PlayDuel</h1>
+      <p>Mini-games for you &amp; your friends</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="round-btn" id="soundBtn" aria-label="Toggle sound" title="Sound">🔊</button>
+  </header>
+
+  <section class="hero">
+    <h2>Games in your chat, now on Android.</h2>
+    <p>Play against the computer, pass the phone back and forth, or send a turn link to a friend in any messenger — they tap it, play, and send it right back.</p>
+    <div class="hero-badges">
+      <span>7 games</span><span>vs Computer</span><span>Pass &amp; Play</span><span>Link play · no sign-up</span>
+    </div>
+    <button id="installBtn">⬇ Install PlayDuel</button>
+  </section>
+
+  <div class="sec-title"><h3>Pick a game</h3><span>tap to start</span></div>
+  <section class="games" id="games"></section>
+
+  <section class="recent" id="recentSec" hidden>
+    <div class="sec-title"><h3>Recent matches</h3><span id="clearRecent" style="cursor:pointer">clear</span></div>
+    <div id="recent"></div>
+  </section>
+
+  <section class="how">
+    <h3>How playing with a friend works</h3>
+    <div class="step"><div class="num">1</div><p><b>Pass &amp; Play</b> — share one phone. Hand it over after each turn; PlayDuel hides the board in between.</p></div>
+    <div class="step"><div class="num">2</div><p><b>Link play</b> — choose “Challenge a friend”. After every turn the app hands you a link: send it in WhatsApp, SMS, Telegram, anywhere. Your friend opens it, takes their turn and sends the next link back.</p></div>
+    <div class="step"><div class="num">3</div><p><b>No account, no server</b> — the whole match travels inside the link itself, so there is nothing to sign up for and nothing stored online.</p></div>
+  </section>
+
+  <p class="footnote">PlayDuel is an original app — not affiliated with or endorsed by GamePigeon or Apple. Works offline once installed.</p>
+</main>
+<div class="toast" id="toast"></div>
+<script src="js/core.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/hub.js"></script>
+</body>
+</html>

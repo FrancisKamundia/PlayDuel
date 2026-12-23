@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "PlayDuel — Mini-games with friends",
+  "short_name": "PlayDuel",
+  "description": "Seven messenger-style mini-games for you and your friends: Cup Pong, Archery, Darts, Mini Golf, Sea Battle, Mancala and Basketball. Play vs the computer, pass the phone, or send a turn link in any chat app.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eceefb",
+  "theme_color": "#6a5cff",
+  "lang": "en",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Cup Pong", "url": "./game.html?g=cuppong&play=ai" },
+    { "name": "Archery", "url": "./game.html?g=archery&play=ai" },
+    { "name": "Darts", "url": "./game.html?g=darts&play=ai" },
+    { "name": "Mini Golf", "url": "./game.html?g=minigolf&play=ai" }
+  ]
+}

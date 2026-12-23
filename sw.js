@@ -1,0 +1,68 @@
+/* PlayDuel service worker — precache the whole app shell for offline play */
+const VERSION = 'playduel-v1.0.0';
+const ASSETS = [
+  './',
+  './index.html',
+  './game.html',
+  './css/style.css',
+  './manifest.webmanifest',
+  './js/core.js',
+  './js/catalog.js',
+  './js/hub.js',
+  './js/shell.js',
+  './js/games/cuppong.js',
+  './js/games/archery.js',
+  './js/games/darts.js',
+  './js/games/minigolf.js',
+  './js/games/seabattle.js',
+  './js/games/mancala.js',
+  './js/games/basketball.js',
+  './icons/mark.svg',
+  './icons/favicon.png',
+  './icons/apple-touch-icon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(VERSION).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
+    // Pages carry query params (?g=, ?m=) handled in JS — serve the cached shell.
+    event.respondWith(
+      fetch(req).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then(hit => {
+      if (hit) return hit;
+      return fetch(req).then(res => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(VERSION).then(cache => cache.put(req, copy)).catch(() => {});
+        }
+        return res;
+      });
+    })
+  );
+});
