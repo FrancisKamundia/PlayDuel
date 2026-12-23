@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayDuel — store listing preview</title>
+<link rel="icon" href="../icons/favicon.png">
+<style>
+  :root {
+    --green: #01875f;
+    --green-d: #016b4c;
+    --ink: #202124;
+    --muted: #5f6368;
+    --line: #e0e2e8;
+    --bg: #f5f6fa;
+    --card: #fff;
+    --amber-bg: #fff4e0;
+    --amber-ink: #8a5a00;
+    --blue-bg: #e8f0fe;
+    --blue-ink: #1a56c4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Roboto, -apple-system, system-ui, "Segoe UI", Arial, sans-serif; line-height: 1.45; }
+  a { color: var(--green); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 56px; }
+
+  /* preview banner */
+  .preview { background: #1f2430; color: #dfe3ee; font-size: 13px; text-align: center; padding: 8px 14px; }
+  .preview b { color: #fff; }
+
+  /* store top bar */
+  .topbar { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .topbar .in { max-width: 1040px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 14px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; color: var(--ink); white-space: nowrap; }
+  .logo i { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, #6a5cff, #ff5c8a); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-style: normal; font-size: 12px; }
+  .search { flex: 1; background: var(--bg); border-radius: 999px; padding: 9px 16px; color: #80868b; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+
+  /* hero */
+  .hero { background: #fff; border-bottom: 1px solid var(--line); }
+  .hero .in { max-width: 1040px; margin: 0 auto; padding: 22px 16px 18px; }
+  .approw { display: flex; gap: 18px; align-items: flex-start; }
+  .appicon { width: 108px; height: 108px; border-radius: 24px; box-shadow: 0 6px 18px rgba(40, 30, 120, .18); flex: none; }
+  .apptitle { font-size: 24px; font-weight: 700; line-height: 1.2; margin: 0; }
+  .dev { color: var(--green); font-weight: 600; font-size: 14px; margin-top: 4px; }
+  .dev small { color: var(--muted); font-weight: 400; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .badge { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--bg); color: #3c4043; border: 1px solid var(--line); }
+  .badge.ok { background: #e6f4ee; color: var(--green-d); border-color: transparent; }
+
+  .installrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+  .installbtn { border: 0; border-radius: 10px; padding: 12px 26px; font-size: 15px; font-weight: 700; background: #c9cdd6; color: #5f6368; cursor: not-allowed; }
+  .installbtn.live { background: var(--green); color: #fff; cursor: pointer; }
+  .statuspill { font-size: 12px; font-weight: 800; letter-spacing: .02em; padding: 7px 12px; border-radius: 8px; background: var(--amber-bg); color: var(--amber-ink); }
+  .statuspill b { font-weight: 900; }
+  .statuspill.ok { background: #e6f4ea; color: #137333; }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .linkbtn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--green); border: 1.5px solid var(--green); padding: 9px 16px; border-radius: 10px; background: #fff; }
+  .linkbtn:hover { background: #e6f4ee; }
+
+  /* cards / sections */
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 20px; margin-top: 16px; }
+  section.card h2 { font-size: 18px; margin: 0 0 12px; }
+  section.card h3 { font-size: 14px; margin: 18px 0 6px; }
+  section.card p { margin: 8px 0; font-size: 14px; color: #2d3035; }
+  section.card ul { margin: 6px 0 10px; padding-left: 20px; font-size: 14px; color: #2d3035; }
+  section.card li { margin: 3px 0; }
+  .muted { color: var(--muted); font-size: 13px; }
+
+  /* screenshots */
+  .shots { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .shots figure { margin: 0; flex: none; scroll-snap-align: start; }
+  .shots img { width: 216px; height: auto; display: block; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 6px 16px rgba(30, 30, 70, .10); background: #fff; }
+  .shots figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; }
+  .shots.small img { width: 168px; border-radius: 18px; }
+
+  /* data safety */
+  .ds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 12px; }
+  .ds-cell { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .ds-cell .k { font-size: 12px; color: var(--muted); }
+  .ds-cell .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+
+  /* status table */
+  table.status { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.status th, table.status td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.status th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+  table.status tr:last-child td { border-bottom: 0; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .tag.done { background: #e6f4ee; color: var(--green-d); }
+  .tag.todo { background: var(--amber-bg); color: var(--amber-ink); }
+  .tag.none { background: #f1f3f4; color: var(--muted); }
+
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 8px 0 0; }
+  .steps li { counter-increment: step; position: relative; padding: 8px 0 8px 38px; font-size: 14px; border-top: 1px dashed var(--line); }
+  .steps li:first-child { border-top: 0; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: 7px; width: 24px; height: 24px; border-radius: 50%; background: #1f2430; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: #f1f3f4; padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+  pre { background: #1f2430; color: #e8ebf5; border-radius: 12px; padding: 12px 14px; font-size: 12.5px; overflow-x: auto; line-height: 1.5; }
+
+  .heroimg { width: 100%; max-width: 100%; border-radius: 12px; display: block; margin-top: 6px; border: 1px solid var(--line); }
+
+  .disclaimer { font-size: 12px; color: var(--muted); margin-top: 16px; text-align: center; }
+
+  @media (max-width: 640px) {
+    .approw { flex-direction: column; gap: 10px; }
+    .appicon { width: 84px; height: 84px; border-radius: 19px; }
+    .ds-grid { grid-template-columns: 1fr; }
+    .search { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview">Store listing <b>preview</b> · this page is a local demo styled like an app-store listing — PlayDuel is <b>not published on Google Play</b> yet</div>
+
+<div class="topbar">
+  <div class="in">
+    <div class="logo"><i>▶</i> Store preview</div>
+    <div class="search">Search apps &amp; games</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="in">
+    <div class="approw">
+      <img class="appicon" src="../icons/play-icon-512.png" alt="PlayDuel app icon">
+      <div>
+        <h1 class="apptitle">PlayDuel: Chat Mini-Games</h1>
+        <div class="dev">PlayDuel <small>· Independent developer · Games</small></div>
+        <div class="meta">Contains ads: no · In-app purchases: no · No sign-up</div>
+        <div class="badges">
+          <span class="badge ok">7 mini-games</span>
+          <span class="badge ok">Works offline</span>
+          <span class="badge ok">Pass &amp; Play</span>
+          <span class="badge ok">Link Play</span>
+          <span class="badge">No account</span>
+          <span class="badge">v1.0.0 (1)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="installrow">
+      <button class="installbtn" id="installBtn" type="button" aria-disabled="true">Not on Play yet</button>
+      <span class="statuspill ok"><b>SIGNED AAB READY</b> · NOT UPLOADED · NOT PUBLISHED</span>
+      <a class="linkbtn" href="../index.html">▶ Open the web app</a>
+    </div>
+    <p class="muted" id="installNote" style="margin:10px 0 0;display:none">
+      This listing is a preview. A signed Android App Bundle and APK (v1.0.0, build 1) are built and sit in
+      <code>dist/</code>: <code>PlayDuel-1.0.0-release.aab</code> for Play and
+      <code>PlayDuel-1.0.0-release.apk</code> for sideloading. Nothing has been uploaded to Google Play yet —
+      that needs Play Console access. See the status section below and <code>README.md</code> for details.
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="card">
+    <h2>Screenshots</h2>
+    <div class="shots">
+      <figure><a href="screenshots/01-hub.png"><img src="screenshots/01-hub.png" alt="PlayDuel home screen with seven games"></a><figcaption>Home — pick a game</figcaption></figure>
+      <figure><a href="screenshots/02-cuppong.png"><img src="screenshots/02-cuppong.png" alt="Cup Pong aim screen"></a><figcaption>Cup Pong — aim and flick</figcaption></figure>
+      <figure><a href="screenshots/03-archery.png"><img src="screenshots/03-archery.png" alt="Archery with wind indicator"></a><figcaption>Archery — read the wind</figcaption></figure>
+      <figure><a href="screenshots/04-darts.png"><img src="screenshots/04-darts.png" alt="Darts board with a dart in the treble 20"></a><figcaption>Darts — treble twenty</figcaption></figure>
+      <figure><a href="screenshots/05-minigolf.png"><img src="screenshots/05-minigolf.png" alt="Mini Golf hole 3 with obstacles and sand"></a><figcaption>Mini Golf — six holes</figcaption></figure>
+      <figure><a href="screenshots/06-seabattle.png"><img src="screenshots/06-seabattle.png" alt="Sea Battle grids with hits and sunk ship"></a><figcaption>Sea Battle — hunt the fleet</figcaption></figure>
+      <figure><a href="screenshots/07-mancala.png"><img src="screenshots/07-mancala.png" alt="Mancala board mid-game"></a><figcaption>Mancala — sow and capture</figcaption></figure>
+      <figure><a href="screenshots/08-basketball.png"><img src="screenshots/08-basketball.png" alt="Basketball with the shot arc preview"></a><figcaption>Basketball — beat the clock</figcaption></figure>
+    </div>
+    <h3>More captures</h3>
+    <div class="shots small">
+      <figure><img src="screenshots/09-link-play.png" alt="Share link sheet for Link Play"><figcaption>Link Play — send your move</figcaption></figure>
+      <figure><img src="screenshots/10-pass-play.png" alt="Pass the phone screen"><figcaption>Pass &amp; Play — hand it over</figcaption></figure>
+      <figure><img src="screenshots/02b-cuppong-flight.png" alt="Cup Pong ball in flight"><figcaption>Cup Pong in flight</figcaption></figure>
+      <figure><img src="screenshots/03b-archery-flight.png" alt="Archery arrow landing on the target"><figcaption>Archery — arrow landed</figcaption></figure>
+      <figure><img src="screenshots/05b-minigolf-putt.png" alt="Mini Golf ball rolling after a putt"><figcaption>Mini Golf — putt rolling</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>About this app</h2>
+    <img class="heroimg" src="feature-graphic.png" alt="PlayDuel feature graphic">
+    <p><b>PlayDuel turns your phone into a pocket arcade for two.</b> Seven quick mini-games, three ways to play, no account and no internet needed.</p>
+
+    <h3>Seven mini-games</h3>
+    <ul>
+      <li><b>Cup Pong</b> — flick the ball toward the other rack, two throws per turn, sink all 10 cups to win. Bank shots off the rails count.</li>
+      <li><b>Archery</b> — pull back the bow, read the wind, hit the gold. Three rounds, ties go to sudden death.</li>
+      <li><b>Darts</b> — tap the board where you want the dart to land. Three darts per turn, three turns each, highest score wins.</li>
+      <li><b>Mini Golf</b> — six hand-built holes with walls, sand and a pull-back putter. Fewest strokes wins.</li>
+      <li><b>Sea Battle</b> — place your fleet, then take turns firing one shot at the enemy grid. Hit every square of all five ships to win.</li>
+      <li><b>Mancala</b> — tap a pit to sow its stones. Land in your store for an extra turn, or in an empty pit to capture. Most stones wins.</li>
+      <li><b>Basketball</b> — drag toward the hoop and release. 45 seconds on the clock; shots from behind the arc are worth 3.</li>
+    </ul>
+
+    <h3>Three ways to play</h3>
+    <ul>
+      <li><b>vs Computer</b> — a built-in opponent for every game, ready when you are.</li>
+      <li><b>Pass &amp; Play</b> — one phone, two players. A pass screen keeps every move private.</li>
+      <li><b>Link Play</b> — the whole match travels inside a single link. Send it in any chat app, your rival opens it on their phone, plays their turn, and sends it back. No server, no sign-up, no accounts.</li>
+    </ul>
+
+    <h3>Built to be simple</h3>
+    <ul>
+      <li>No ads and no in-app purchases</li>
+      <li>No account, no email, no personal data collected</li>
+      <li>Works offline: the whole arcade runs on the device</li>
+      <li>Warm haptics and sound effects you can mute</li>
+      <li>Match history and win streaks are stored only on your device</li>
+    </ul>
+
+    <h3>How Link Play works</h3>
+    <p>Pick a game, choose Link Play, and make your move. PlayDuel packs the full match position into a link that you share with any chat app. Your rival taps the link, makes their move, and shares the new link back. The scoreboard, turn and board state all travel with the link, so the game is always exactly where you left it. Whoever has the device when it is their turn is the one who plays it.</p>
+
+    <p class="muted">PlayDuel is an original, independent app with its own artwork and code. It is not affiliated with, endorsed by, or connected to GamePigeon, Apple Inc., or any other messenger or game publisher. All games included are classic public-domain playground and parlor games.</p>
+  </section>
+
+  <section class="card">
+    <h2>Data safety</h2>
+    <div class="ds-grid">
+      <div class="ds-cell"><div class="k">Data collected</div><div class="v">None</div></div>
+      <div class="ds-cell"><div class="k">Data shared</div><div class="v">None</div></div>
+      <div class="ds-cell"><div class="k">Ads / purchases</div><div class="v">No ads · No IAP</div></div>
+    </div>
+    <p><b>What the app stores on your device:</b> your display name (whatever you type when starting a match), your match history, win/loss records and your sound preference. That is kept in local storage on the device and is removed when you clear the app's data or uninstall it.</p>
+    <p><b>Link Play:</b> the match position is encoded inside the link itself. It only leaves your device the moment you choose to share that link in a chat app. PlayDuel has no backend and receives nothing.</p>
+    <p><b>What the app does not do:</b> no analytics, no tracking, no advertising SDK, no crash reporting SDK, no contact or location access, no network calls to PlayDuel servers.</p>
+    <p class="muted">These are the declarations to enter in Play Console's Data safety form for the Android build; verify them against your final build before submitting.</p>
+  </section>
+
+  <section class="card">
+    <h2>What's new</h2>
+    <p><b>Version 1.0.0</b> — first release of PlayDuel: seven mini-games (Cup Pong, Archery, Darts, Mini Golf, Sea Battle, Mancala and Basketball) with three ways to play: vs Computer, Pass &amp; Play, and Link Play. Fully offline, no account, no ads.</p>
+  </section>
+
+  <section class="card">
+    <h2>Release status</h2>
+    <div class="tablewrap">
+    <table class="status">
+      <thead><tr><th>Layer</th><th>Status</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Web app (installable PWA)</td>
+          <td><span class="tag done">WORKING</span></td>
+          <td>Served from this folder — <a href="../index.html">open it</a>. Manifest, service worker, offline cache and icons included.</td>
+        </tr>
+        <tr>
+          <td>Android wrapper (Kotlin + Gradle)</td>
+          <td><span class="tag done">COMPILED</span></td>
+          <td><code>android/</code> — single-activity WebView app that bundles the PWA in <code>app/src/main/assets/www</code>, serves it through WebViewAssetLoader, and hooks a native share sheet. Release build passes lint-vital. Play metadata in <code>android/fastlane/metadata/android/en-US/</code>.</td>
+        </tr>
+        <tr>
+          <td>Signed APK / AAB</td>
+          <td><span class="tag done">BUILT &amp; SIGNED</span></td>
+          <td><code>dist/PlayDuel-1.0.0-release.aab</code> (1.9 MB, for Play) and <code>dist/PlayDuel-1.0.0-release.apk</code> (1.9 MB, for sideloading). Signed with the upload key in <code>android/keystore/</code>; hashes in <code>dist/SHA256SUMS.txt</code>. Not yet installed on a physical device or emulator.</td>
+        </tr>
+        <tr>
+          <td>Google Play publication</td>
+          <td><span class="tag none">NOT SUBMITTED</span></td>
+          <td>Nothing has been uploaded. Remaining work is in Play Console: app entry, AAB upload, listing assets, declarations and review — see the steps below.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Steps to publish</h3>
+    <ol class="steps">
+      <li><b>Done</b> — JDK 17 + Android SDK 35 installed; <code>./gradlew bundleRelease</code> compiles the wrapper and bundles the PWA (<code>android/gradlew</code> is now included).</li>
+      <li><b>Done</b> — upload keystore generated at <code>android/keystore/upload-keystore.jks</code>; <code>android/keystore.properties</code> wires it into <code>app/build.gradle.kts</code> as the release signing config. Back both up and keep them private.</li>
+      <li><b>Done</b> — signed bundle built and copied to <code>dist/PlayDuel-1.0.0-release.aab</code>.</li>
+      <li><b>Next</b> — in Play Console create the app ("PlayDuel: Chat Mini-Games", en-US, Free), upload the AAB, and import the listing text + images from <code>android/fastlane/metadata/android/en-US/</code> (or upload them by hand: title, short + full description, icon, feature graphic, screenshots from this page).</li>
+      <li>Complete Data safety, content rating and the ads declaration (no ads), then roll out to internal testing, then production.</li>
+    </ol>
+  </section>
+
+  <p class="disclaimer">PlayDuel is an original app — not affiliated with or endorsed by GamePigeon or Apple Inc. This preview page is not a Google Play listing and is not endorsed by Google.</p>
+</div>
+
+<script>
+  var btn = document.getElementById('installBtn');
+  btn.addEventListener('click', function () {
+    var n = document.getElementById('installNote');
+    n.style.display = n.style.display === 'none' ? 'block' : 'none';
+  });
+</script>
+</body>
+</html>
