@@ -97,6 +97,27 @@ a { color: inherit; text-decoration: none; }
 .gcard .wa-hint:active { transform: scale(.95); background: #d3f1e0; }
 @media (max-width: 349px) { .gcard .wa-hint .wa-pre { display: none; } }
 
+.apps { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+.appcard {
+  background: var(--card); border-radius: 24px; padding: 13px; box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.appcard:active { transform: scale(.97); }
+.appcard .tile {
+  width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; flex: none;
+  box-shadow: 0 8px 16px rgba(20, 22, 70, .18);
+}
+.appcard .tile svg { width: 46px; height: 46px; display: block; }
+.appcard-txt { flex: 1; min-width: 0; }
+.appcard h4 { margin: 0 0 3px; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; }
+.appcard p { margin: 0; font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.3; }
+.appcard .app-open {
+  flex: none; padding: 7px 11px; border-radius: 999px; background: #fff1e6; color: #b4470f;
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.appcard:focus-visible { outline: 3px solid #ffb347; outline-offset: 3px; }
+
 .recent { margin-bottom: 22px; }
 .rrow { display: flex; align-items: center; gap: 11px; background: var(--card); border-radius: 18px; padding: 9px 12px; box-shadow: var(--shadow); margin-bottom: 8px; }
 .rrow .tile-sm { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; flex: none; }

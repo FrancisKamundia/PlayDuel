@@ -1,5 +1,5 @@
 /* PlayDuel service worker — precache the whole app shell for offline play */
-const VERSION = 'playduel-v1.2.0-iphone-ads4';
+const VERSION = 'playduel-v1.3.0';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './js/core.js',
   './js/ads.js',
   './js/catalog.js',
+  './js/apps.js',
   './js/hub.js',
   './js/shell.js',
   './js/games/cuppong.js',

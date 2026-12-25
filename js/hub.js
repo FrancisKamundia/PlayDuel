@@ -51,6 +51,25 @@
     gamesEl.appendChild(card);
   });
 
+  /* ---- companion app cards (outbound links, new tab) ---- */
+  const appsEl = $('#apps');
+  if (appsEl) {
+    (PD.APPS || []).forEach(a => {
+      const card = document.createElement('a');
+      card.className = 'appcard';
+      card.href = a.url;
+      card.target = '_blank';
+      card.rel = 'noopener';
+      card.setAttribute('aria-label', a.name + ' — ' + a.tag + ' (opens in a new tab)');
+      card.innerHTML =
+        '<div class="tile" style="background:linear-gradient(135deg,' + a.c1 + ',' + a.c2 + ')">' + a.icon + '</div>' +
+        '<div class="appcard-txt"><h4>' + PD.esc(a.name) + '</h4><p>' + PD.esc(a.tag) + '</p></div>' +
+        '<span class="app-open">Open ↗</span>';
+      card.addEventListener('click', () => PD.sfx('tap'));
+      appsEl.appendChild(card);
+    });
+  }
+
   /* ---- recent matches ---- */
   function paintRecent() {
     const list = PD.stats.recent();
