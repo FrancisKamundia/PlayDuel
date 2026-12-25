@@ -306,9 +306,11 @@
   }
   $('#rematchBtn').addEventListener('click', () => {
     PD.sfx('tap');
-    hideOverlays();
-    if (S.mode === 'link') startMatch({ mode: 'link', names: S.names });
-    else startMatch({ mode: S.mode, names: S.names });
+    PD.ads.nextMatch(() => {
+      hideOverlays();
+      if (S.mode === 'link') startMatch({ mode: 'link', names: S.names });
+      else startMatch({ mode: S.mode, names: S.names });
+    });
   });
   $('#resChange').addEventListener('click', () => { PD.sfx('tap'); openModeDialog(); });
   $('#resHome').addEventListener('click', () => { location.href = 'index.html'; });

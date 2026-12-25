@@ -219,8 +219,13 @@
   };
   PD.isMuted = function () { return !!PD.store.get('muted', false); };
   PD.setMuted = function (m) { PD.store.set('muted', !!m); };
+  let audioPaused = false;
+  PD.setAudioPaused = function (paused) {
+    audioPaused = paused;
+    if (AC) (paused ? AC.suspend() : AC.resume()).catch(() => {});
+  };
   PD.sfx = function (name) {
-    if (PD.isMuted()) return;
+    if (audioPaused || PD.isMuted()) return;
     const c = ac();
     if (!c || !SFX[name]) return;
     try { SFX[name](c, c.currentTime + 0.005); } catch (e) { /* ignore audio errors */ }
