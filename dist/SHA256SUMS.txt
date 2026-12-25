@@ -1,2 +1,2 @@
-780873759b463521c5c7095eebd207254a66a025d123366a53de6b76163e04d0  PlayDuel-1.1.0-release.aab
-e609e9b4feb7bf3fe0b90d0cdd30180d65efb6ebb66901188c6342e5591696c2  PlayDuel-1.1.0-release.apk
+ba7d9c2d1d39eb98bcd8c4ca693fdcdcde60ca31c91ade0e1e9811718e666ea8  PlayDuel-1.1.0-release.aab
+8fcfa0a463c7c4dc907652cc16db6b7a9802c2f85b8e70b042702a5d32614f82  PlayDuel-1.1.0-release.apk
