@@ -31,14 +31,23 @@
   /* ---- game cards ---- */
   const gamesEl = $('#games');
   PD.CATALOG.forEach(g => {
-    const card = document.createElement('a');
+    const card = document.createElement('div');
     card.className = 'gcard';
-    card.href = 'game.html?g=' + g.id;
+    card.tabIndex = 0;
+    card.setAttribute('role', 'link');
+    card.setAttribute('aria-label', g.name + ' — ' + g.tag);
     card.innerHTML =
       '<div class="tile" style="background:linear-gradient(135deg,' + g.c1 + ',' + g.c2 + ')">' + g.icon + '</div>' +
       '<h4>' + PD.esc(g.name) + '</h4><p>' + PD.esc(g.tag) + '</p>' +
-      '<span class="play-hint">▶</span>';
-    card.addEventListener('click', () => PD.sfx('tap'));
+      '<button class="wa-hint" type="button" aria-label="Start ' + PD.esc(g.name) + ' on WhatsApp" title="Start on WhatsApp">💬 <span class="wa-pre">Start on </span>WhatsApp</button>';
+    const open = () => { PD.sfx('tap'); location.href = 'game.html?g=' + g.id; };
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    card.querySelector('.wa-hint').addEventListener('click', e => {
+      e.stopPropagation();
+      PD.sfx('tap');
+      location.href = 'game.html?g=' + g.id + '&wa=1';
+    });
     gamesEl.appendChild(card);
   });
 

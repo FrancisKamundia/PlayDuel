@@ -1,5 +1,5 @@
 /* PlayDuel service worker — precache the whole app shell for offline play */
-const VERSION = 'playduel-v1.0.0';
+const VERSION = 'playduel-v1.0.2';
 const ASSETS = [
   './',
   './index.html',

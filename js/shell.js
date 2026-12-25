@@ -13,7 +13,8 @@
   const S = {
     mode: 'ai', names: ['You', 'Computer'], avs: ['🦊', '🤖'],
     state: null, seed: 1, active: 0, game: null, inst: null,
-    shareText: '', shareUrl: '', shareNext: 1
+    shareText: '', shareUrl: '', shareNext: 1,
+    invSeed: 0, invUrl: '', invText: ''
   };
   window.__pd = { S: S };
 
@@ -50,7 +51,7 @@
 
   /* ---------- overlay helpers ---------- */
   function hideOverlays() {
-    ['modeOv', 'passOv', 'shareOv', 'awaitOv', 'resultOv'].forEach(id => { $('#' + id).hidden = true; });
+    ['modeOv', 'passOv', 'shareOv', 'awaitOv', 'resultOv', 'invOv', 'chalOv'].forEach(id => { $('#' + id).hidden = true; });
     const menu = $('#menuOv');
     if (menu) menu.hidden = true;
     stopConfetti();
@@ -89,6 +90,10 @@
   $('#optLink').addEventListener('click', () => {
     PD.sfx('tap'); PD.haptic(10);
     startMatch({ mode: 'link', names: chosenNames() });
+  });
+  $('#optWa').addEventListener('click', () => {
+    PD.sfx('tap'); PD.haptic(10);
+    openInviteDialog($('#yourName').value);
   });
   $('#modeCancel').addEventListener('click', () => { hideOverlays(); $('#modeOv').hidden = true; });
 
@@ -140,7 +145,7 @@
     const r = await PD.copyText(S.shareUrl);
     PD.toast(r === 'copied' ? 'Link copied — paste it in any chat' : 'Could not copy — long-press the link above');
   });
-  $('#waBtn').addEventListener('click', () => { location.href = 'https://wa.me/?text=' + encodeURIComponent(S.shareText); });
+  $('#waBtn').addEventListener('click', () => { location.href = PD.waLink(S.shareText); });
   $('#smsBtn').addEventListener('click', () => { location.href = 'sms:?&body=' + encodeURIComponent(S.shareText); });
   $('#shareDoneBtn').addEventListener('click', showAwait);
   $('#awaitCopy').addEventListener('click', async () => {
@@ -150,7 +155,84 @@
   $('#awaitShare').addEventListener('click', () => {
     PD.shareText(S.shareText, cat.name + ' · PlayDuel');
   });
+  $('#awaitWa').addEventListener('click', () => { location.href = PD.waLink(S.shareText); });
   $('#awaitHome').addEventListener('click', () => { location.href = 'index.html'; });
+
+  /* ---------- start a game from a chat (WhatsApp invites) ---------- */
+  const unnamed = n => !n || /^you$/i.test(String(n).trim());
+  function buildInvite() {
+    const raw = String($('#invName').value || '').trim();
+    const me = unnamed(raw) ? 'Your friend' : PD.cleanName(raw, 'Your friend');
+    const inv = PD.link.invite(gameId, me, S.invSeed);
+    S.invUrl = inv.url;
+    S.invText = '⚔️ ' + me + ' challenged you to ' + cat.name + ' on PlayDuel! Tap to play — you go first: ' + inv.url;
+    $('#invLink').textContent = inv.url;
+  }
+  function openInviteDialog(name) {
+    $('#invTile').style.background = 'linear-gradient(135deg,' + cat.c1 + ',' + cat.c2 + ')';
+    $('#invTile').innerHTML = cat.icon;
+    $('#invSub').textContent = cat.name + ' · Link play on WhatsApp';
+    $('#invHow').textContent = 'Send this invite in any WhatsApp chat. Your friend taps the link, types their name and makes the first move — then PlayDuel hands them a link to send back to you.';
+    const pre = String(name == null ? '' : name).trim() || PD.store.get('name', '');
+    $('#invName').value = unnamed(pre) ? '' : PD.cleanName(pre, '');
+    $('#invName').placeholder = 'Your name';
+    S.invSeed = PD.newSeed();
+    hideOverlays();
+    $('#invOv').hidden = false;
+    if (PD.link.shareable()) {
+      $('#invWa').hidden = false;
+      buildInvite();
+    } else {
+      // Android wrapper without a public linkBase: a link from inside the app can't be opened by anyone else.
+      $('#invWa').hidden = true;
+      $('#invLink').textContent = 'Open PlayDuel from its public web address to send invites.';
+      S.invUrl = ''; S.invText = '';
+      $('#invCopy').hidden = true;
+    }
+  }
+  $('#invName').addEventListener('input', () => { if (PD.link.shareable()) buildInvite(); });
+  $('#invWa').addEventListener('click', () => {
+    buildInvite(); PD.sfx('tap'); PD.haptic(10);
+    location.href = PD.waLink(S.invText);
+  });
+  $('#invCopy').addEventListener('click', async () => {
+    buildInvite();
+    const r = await PD.copyText(S.invText);
+    PD.toast(r === 'copied' ? 'Invite copied — paste it in WhatsApp' : 'Could not copy — long-press the link above');
+  });
+  $('#invCancel').addEventListener('click', () => {
+    if (S.inst && S.inst.alive) { hideOverlays(); return; }
+    openModeDialog();
+  });
+
+  let pendingChallenge = null;
+  function openChallenge(d) {
+    pendingChallenge = d;
+    const who = unnamed(d.iv) ? 'Your friend' : d.iv;
+    d.iv = who;
+    $('#chalTile').style.background = 'linear-gradient(135deg,' + cat.c1 + ',' + cat.c2 + ')';
+    $('#chalTile').innerHTML = cat.icon;
+    $('#chalTitle').textContent = who + ' challenged you!';
+    $('#chalSub').textContent = cat.name + ' · Link play · you go first';
+    $('#chalHow').textContent = 'Type your name and hit play. After your turn, PlayDuel gives you a link to send back to ' + who + '.';
+    $('#chalName').value = PD.store.get('name', 'You');
+    hideOverlays();
+    $('#chalOv').hidden = false;
+    PD.sfx('wait');
+  }
+  $('#chalGo').addEventListener('click', () => {
+    if (!pendingChallenge) return;
+    PD.sfx('tap'); PD.haptic(10);
+    const inviter = PD.cleanName(pendingChallenge.iv, 'Rival');
+    let me = PD.cleanName($('#chalName').value, 'Guest');
+    if (me === inviter) me = me + ' (2)';
+    PD.store.set('name', me);
+    const seed = (Number(pendingChallenge.sd) >>> 0) || undefined;
+    pendingChallenge = null;
+    // Invitee takes seat 0 so the fresh state (turn 0) belongs to them; the inviter is seat 1.
+    startMatch({ mode: 'link', names: [me, inviter], seed: seed });
+  });
+  $('#chalLater').addEventListener('click', () => { pendingChallenge = null; openModeDialog(); });
 
   /* ---------- result ---------- */
   let confRaf = 0, confParts = [];
@@ -396,6 +478,21 @@
       const seed = q.get('seed') ? (Number(q.get('seed')) >>> 0) || 1 : undefined;
       const state = q.get('state') ? PD.link.decode(q.get('state')) : null;
       startMatch({ mode: play, names, seed, state: state || undefined });
+      return;
+    }
+    const invTok = q.get('iv');
+    if (invTok) {
+      const d = PD.link.decode(invTok);
+      if (!d || d.g !== gameId || !d.iv) {
+        PD.toast('That invite link looks damaged');
+        openModeDialog();
+        return;
+      }
+      openChallenge({ v: 1, g: gameId, iv: PD.cleanName(d.iv, 'Rival'), sd: d.sd });
+      return;
+    }
+    if (q.get('wa') === '1') {
+      openInviteDialog(PD.store.get('name', 'You'));
       return;
     }
     openModeDialog();

@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#eceefb">
 <title>PlayDuel</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PlayDuel">
+<meta property="og:title" content="PlayDuel — you've got a game invite!">
+<meta property="og:description" content="Tap to open the game, type your name and play your turn. 7 mini-games — Cup Pong, Archery, Darts, Mini Golf, Sea Battle, Mancala and Basketball.">
+<meta property="og:url" content="https://franciskamundia.github.io/PlayDuel/game.html">
+<meta property="og:image" content="https://franciskamundia.github.io/PlayDuel/icons/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PlayDuel — you've got a game invite!">
+<meta name="twitter:image" content="https://franciskamundia.github.io/PlayDuel/icons/og-cover.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -59,6 +70,9 @@
       <button class="opt" id="optLink">
         <div class="oic">🔗</div><div><b>Challenge a friend</b><span>Send a turn link in any chat app, no sign-up</span></div><span class="chev">›</span>
       </button>
+      <button class="opt" id="optWa">
+        <div class="oic">💬</div><div><b>Start on WhatsApp</b><span>Send a chat invite — your friend taps it and plays first</span></div><span class="chev">›</span>
+      </button>
       <button class="btn ghost sm" id="modeCancel" hidden style="margin-top:10px">Cancel</button>
     </div>
   </div>
@@ -92,16 +106,56 @@
     </div>
   </div>
 
+  <!-- start this game on WhatsApp (inviter) -->
+  <div class="overlay" id="invOv" hidden>
+    <div class="sheet share-card">
+      <div class="sheet-head">
+        <div class="tile" id="invTile"></div>
+        <div><h2 id="invTitle">Start on WhatsApp</h2><p class="sub" id="invSub"></p></div>
+      </div>
+      <p class="howtxt" id="invHow"></p>
+      <div class="field" style="margin-bottom:10px">
+        <label for="invName">Your name</label>
+        <input id="invName" maxlength="14" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="link-box" id="invLink"></div>
+      <button class="btn primary" id="invWa">💬 Send WhatsApp invite</button>
+      <div class="btn-row">
+        <button class="btn ghost" id="invCopy">📋 Copy invite</button>
+        <button class="btn ghost" id="invCancel">Cancel</button>
+      </div>
+      <p class="share-note">Your friend taps the link in WhatsApp, types their name and makes the first move. PlayDuel then hands them a link to send back to you.</p>
+    </div>
+  </div>
+
+  <!-- challenged by a friend on WhatsApp (invitee) -->
+  <div class="overlay center" id="chalOv" hidden>
+    <div class="sheet share-card">
+      <div class="sheet-head">
+        <div class="tile" id="chalTile"></div>
+        <div><h2 id="chalTitle">You're challenged!</h2><p class="sub" id="chalSub"></p></div>
+      </div>
+      <p class="howtxt" id="chalHow"></p>
+      <div class="field" style="margin-bottom:12px">
+        <label for="chalName">Your name</label>
+        <input id="chalName" maxlength="14" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="btn primary" id="chalGo">▶ Start playing</button>
+      <button class="btn ghost sm" id="chalLater" style="margin-top:8px">Not now — pick a mode instead</button>
+    </div>
+  </div>
+
   <!-- waiting for reply -->
   <div class="overlay center" id="awaitOv" hidden>
     <div class="sheet await-card">
       <span class="hourglass">⏳</span>
       <h2 id="awaitTitle">Waiting for your rival</h2>
       <p id="awaitText"></p>
-      <button class="btn primary" id="awaitCopy">📋 Copy my link again</button>
+      <button class="btn primary" id="awaitWa">💬 Send on WhatsApp</button>
       <div class="btn-row">
-        <button class="btn ghost" id="awaitShare">📤 Share again</button>
-        <button class="btn ghost" id="awaitHome">🏠 Home</button>
+        <button class="btn ghost sm" id="awaitShare">📤 Share</button>
+        <button class="btn ghost sm" id="awaitCopy">📋 Copy link</button>
+        <button class="btn ghost sm" id="awaitHome">🏠 Home</button>
       </div>
     </div>
   </div>

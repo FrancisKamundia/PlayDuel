@@ -6,8 +6,10 @@
 
   PD.CONFIG = {
     version: '1.0.0',
-    // Leave empty to build match links from the current page URL.
-    // Set to e.g. 'https://playduel.example.com/game.html' when the app is wrapped natively.
+    // Leave empty to build match/invite links from the current page URL (works on the public web host).
+    // When the app is wrapped natively the page origin is appassets.androidplatform.net, which no one
+    // else can open — set this to the public game.html URL (e.g. 'https://playduel.example.com/game.html')
+    // so WhatsApp and Link Play invites are reachable.
     linkBase: ''
   };
 
@@ -50,9 +52,22 @@
         return o && typeof o === 'object' ? o : null;
       } catch (e) { return null; }
     },
+    base() {
+      return PD.CONFIG.linkBase || (location.origin + location.pathname);
+    },
+    // False inside the Android wrapper when no public linkBase is set: links built there cannot be opened by a friend.
+    shareable() {
+      return !!PD.CONFIG.linkBase || !/androidplatform\.net$/i.test(location.hostname);
+    },
     url(gameId, token) {
-      const base = PD.CONFIG.linkBase || (location.origin + location.pathname);
-      return base + '?g=' + encodeURIComponent(gameId) + '&m=' + token;
+      return this.base() + '?g=' + encodeURIComponent(gameId) + '&m=' + token;
+    },
+    // Chat invite: carries only who is challenging and the match seed. The friend who opens it
+    // takes player 0 and makes the first move; after that the normal match tokens (?m=) fly back and forth.
+    invite(gameId, inviter, seed) {
+      const sd = (seed >>> 0) || 1;
+      const token = this.encode({ v: 1, g: gameId, iv: inviter, sd: sd });
+      return { token: token, seed: sd, url: this.base() + '?g=' + encodeURIComponent(gameId) + '&iv=' + token };
     }
   };
 
@@ -231,6 +246,8 @@
   };
 
   /* ---------------- share (native bridge / Web Share / clipboard) ---------------- */
+  // wa.me opens WhatsApp (app or WhatsApp Web) with the text pre-filled; the user picks the chat.
+  PD.waLink = function (text) { return 'https://wa.me/?text=' + encodeURIComponent(text); };
   PD.shareText = async function (text, title) {
     // Android WebView bridge (see android/ MainActivity)
     if (window.PlayDuelNative && typeof window.PlayDuelNative.share === 'function') {
