@@ -91,6 +91,17 @@
   });
   paintRecent();
 
+  const iphoneLink = $('#iphoneInstallLink');
+  const iphoneHelp = $('#iphone-install');
+  if (iphoneLink && iphoneHelp) {
+    const installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    const nativeIOS = window.PlayDuelNative && window.PlayDuelNative.platform === 'ios';
+    iphoneLink.hidden = installed || !!nativeIOS;
+    iphoneHelp.hidden = !!nativeIOS;
+    iphoneLink.addEventListener('click', () => { iphoneHelp.open = true; });
+    if (location.hash === '#iphone-install') iphoneHelp.open = true;
+  }
+
   /* ---- PWA install prompt ---- */
   let deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', e => {
@@ -114,7 +125,7 @@
   });
 
   /* ---- service worker ---- */
-  if ('serviceWorker' in navigator) {
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('sw.js').catch(() => { /* offline support unavailable */ });
     });

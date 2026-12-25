@@ -98,6 +98,30 @@
       c1: '#9333ea', c2: '#06b6d4',
       how: 'Fib Finder: invent a fake answer to a strange-but-true question, then vote for the real one — you score for fooling people and for spotting the truth. Odd One Out: three players, one has a different word; give a clue, then catch the imposter. Pick a game on the first screen.',
       icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="21" cy="23" r="11" fill="#fff"/><circle cx="44" cy="28" r="8.5" fill="#fff" opacity=".85"/><path d="M21 34c0 9-7 10-7 17M44 36c0 7 6 8 6 15" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M11 14l4 4M32 17l3-4M51 15l4 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'
+    },
+    {
+      id: 'bibletrivia', name: 'Bible Trivia Live', tag: '10 KJV questions — duel a rival or host a group',
+      c1: '#4c1d95', c2: '#f59e0b',
+      how: 'Ten multiple-choice questions from a 1,900+ question KJV bank. You and your rival get the same set — most correct wins. Pass & Play on one phone, or send a link/QR in any chat. “Host a group” runs a host-paced quiz on one device with up to 300 teams: the host reads, runs the timer and taps the teams that got it right.',
+      icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18c7-2 14-2 24 3 10-5 17-5 24-3v31c-7-2-14-2-24 3-10-5-17-5-24-3z" fill="#fff"/><path d="M32 21v31" stroke="#4c1d95" stroke-width="3"/><path d="M16.5 28c4-.6 7.5 0 10 1.4M16.5 35c4-.6 7.5 0 10 1.4M37.5 29.4c2.5-1.4 6-2 10-1.4M37.5 36.4c2.5-1.4 6-2 10-1.4" stroke="#4c1d95" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M32 2l1.9 4.6L38.5 8.5l-4.6 1.9L32 15l-1.9-4.6L25.5 8.5l4.6-1.9z" fill="#fff"/></svg>'
+    },
+    {
+      id: 'versle', name: 'Versle: Daily Verse', tag: 'Guess the hidden KJV word in six tries', words: true,
+      c1: '#0e7490', c2: '#eab308',
+      how: 'A five-letter word is hidden inside a real King James verse — the verse is your clue. You get six guesses: green means the letter is in the right spot, amber means it is in the word but somewhere else. Fewer guesses wins. Play vs the Computer, Pass & Play on one phone, or send a link/QR to a friend — you both play the exact same verse and compare guesses.',
+      icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l3.2 7.4L42.6 13.6l-7.4 3.2L32 24.2l-3.2-7.4L21.4 13.6l7.4-3.2z" fill="#fff"/><rect x="4" y="29" width="17" height="17" rx="4.5" fill="#fff"/><rect x="23.5" y="29" width="17" height="17" rx="4.5" fill="#fff" opacity=".72"/><rect x="43" y="29" width="17" height="17" rx="4.5" fill="#fff" opacity=".45"/><rect x="13.5" y="48" width="17" height="14" rx="4.5" fill="#fff" opacity=".45"/><rect x="33.5" y="48" width="17" height="14" rx="4.5" fill="#fff" opacity=".72"/></svg>'
+    },
+    {
+      id: 'turbocircuit', name: 'Turbo Circuit', tag: 'Four circuits, fastest lap-time duel',
+      c1: '#0c4a6e', c2: '#f59e0b',
+      how: 'Choose a circuit — Harbor Loop, Sunset Speedway, Canyon Circuit or Night Grid — then race 2–3 laps against the clock. Hold ◀ ▶ (or drag on the track) to steer, hold BRAKE for the tight corners, and stay off the grass: it kills your speed. Beat the Computer\'s time, take turns on one phone, or send a link/QR so a friend races the same circuit — fastest time wins.',
+      icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="6" width="4.4" height="52" rx="2.2" fill="#fff"/><rect x="12.4" y="8" width="7.6" height="7.6" fill="#fff"/><rect x="27.6" y="8" width="7.6" height="7.6" fill="#fff"/><rect x="42.8" y="8" width="7.6" height="7.6" fill="#fff"/><rect x="20" y="15.6" width="7.6" height="7.6" fill="#fff"/><rect x="35.2" y="15.6" width="7.6" height="7.6" fill="#fff"/><rect x="12.4" y="23.2" width="7.6" height="7.6" fill="#fff"/><rect x="27.6" y="23.2" width="7.6" height="7.6" fill="#fff"/><rect x="42.8" y="23.2" width="7.6" height="7.6" fill="#fff"/><rect x="29" y="40" width="29" height="12" rx="5.5" fill="#fff"/><rect x="36" y="42.6" width="11" height="6.8" rx="3" fill="#0c4a6e"/><circle cx="36.5" cy="52.6" r="4" fill="#fff"/><circle cx="51" cy="52.6" r="4" fill="#fff"/></svg>'
+    },
+    {
+      id: 'apexgp', name: 'Apex GP', tag: 'Chase-cam grand prix — three races, points duel',
+      c1: '#7f1d1d', c2: '#facc15',
+      how: 'A chase-cam championship of three sprint races — Riviera Sprint, Alpine Pass and Neon Bay. Start at the back of a 10-car grid, weave through the pack and brake for the sharp bends: the higher you finish, the more points you score (10 for 1st down to 0 for last). Most points after three races wins. Race the Computer, take turns on one phone, or send a link/QR so a friend races the exact same three circuits.',
+      icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 26c3-8 9-12 22-12s19 4 22 12l4 6v12H6V32z" fill="#fff"/><path d="M18 26c2-5 7-8 14-8s12 3 14 8l2 4H16z" fill="#7f1d1d"/><rect x="4" y="40" width="56" height="5" rx="2" fill="#fff"/><rect x="12" y="44" width="10" height="4" rx="1.4" fill="#7f1d1d"/><rect x="42" y="44" width="10" height="4" rx="1.4" fill="#7f1d1d"/><path d="M8 36h8M48 36h8" stroke="#7f1d1d" stroke-width="3.4" stroke-linecap="round"/><path d="M50 6v14M44 11h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>'
     }
   ];
   PD.gameById = function (id) {

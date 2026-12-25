@@ -10,7 +10,7 @@
     // When the app is wrapped natively the page origin is appassets.androidplatform.net, which no one
     // else can open — set this to the public game.html URL (e.g. 'https://playduel.example.com/game.html')
     // so WhatsApp and Link Play invites are reachable.
-    linkBase: ''
+    linkBase: window.PlayDuelNative && window.PlayDuelNative.publicGameURL || ''
   };
 
   /* ---------------- storage ---------------- */
@@ -271,7 +271,11 @@
   };
 
   PD.haptic = function (ms) {
-    try { if (navigator.vibrate && !PD.isMuted()) navigator.vibrate(ms || 12); } catch (e) { /* ignore */ }
+    if (PD.isMuted()) return;
+    try {
+      if (window.PlayDuelNative && typeof window.PlayDuelNative.haptic === 'function') window.PlayDuelNative.haptic();
+      else if (navigator.vibrate) navigator.vibrate(ms || 12);
+    } catch (e) { /* ignore */ }
   };
 
   /* ---------------- share (native bridge / Web Share / clipboard) ---------------- */

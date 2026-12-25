@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eceefb">
-<meta name="description" content="PlayDuel — 16 messenger-style mini-games you play with friends: Cup Pong, Archery, Darts, Mini Golf, Sea Battle, Mancala, Basketball, Quiz Rush, Doodle Duel, Bank Shot pool, Lane Rush, Gambit chess, Word Swarm, Tile Tangle, Chroma Clash cards and Party Deck.">
+<meta name="description" content="PlayDuel — 20 messenger-style mini-games you play with friends: Cup Pong, Archery, Darts, Mini Golf, Sea Battle, Mancala, Basketball, Quiz Rush, Doodle Duel, Bank Shot pool, Lane Rush, Gambit chess, Word Swarm, Tile Tangle, Chroma Clash cards, Party Deck, Bible Trivia Live, Versle, Turbo Circuit and Apex GP racing.">
 <title>PlayDuel — Mini-games with friends</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PlayDuel">
 <meta property="og:title" content="PlayDuel — Mini-games for you &amp; your friends">
-<meta property="og:description" content="16 mini-games to play with friends: vs Computer, Pass &amp; Play, or send a game link on WhatsApp — your friend taps it, plays and sends it back.">
+<meta property="og:description" content="20 mini-games to play with friends: vs Computer, Pass &amp; Play, or send a game link on WhatsApp — your friend taps it, plays and sends it back.">
 <meta property="og:url" content="https://franciskamundia.github.io/PlayDuel/">
 <meta property="og:image" content="https://franciskamundia.github.io/PlayDuel/icons/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -20,6 +20,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PlayDuel">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -35,13 +37,25 @@
   </header>
 
   <section class="hero">
-    <h2>Games in your chat, now on Android.</h2>
+    <h2>Games in your chat, on Android &amp; iPhone.</h2>
     <p>Play against the computer, pass the phone back and forth, or start any game straight from WhatsApp — your friend taps the invite, plays, and sends it right back.</p>
     <div class="hero-badges">
-      <span>16 games</span><span>vs Computer</span><span>Pass &amp; Play</span><span>WhatsApp invites</span>
+      <span>20 games</span><span>vs Computer</span><span>Pass &amp; Play</span><span>WhatsApp invites</span>
     </div>
     <button id="installBtn">⬇ Install PlayDuel</button>
+    <a class="iphone-install" id="iphoneInstallLink" href="#iphone-install">Install on iPhone</a>
   </section>
+
+  <details class="how iphone-help" id="iphone-install">
+    <summary>Install PlayDuel on iPhone</summary>
+    <ol>
+      <li>Open this website in <b>Safari</b> on your iPhone. If you came from WhatsApp, open the link in Safari first.</li>
+      <li>Tap <b>Share</b>, then <b>Add to Home Screen</b>. You may need to scroll the share menu.</li>
+      <li>If shown, turn on <b>Open as Web App</b>, then tap <b>Add</b>.</li>
+      <li>Launch PlayDuel from its home-screen icon and open it once online to cache the games for offline play.</li>
+    </ol>
+    <p>This installs the web app, not an App Store download. The native iPhone app is not published on the App Store yet.</p>
+  </details>
 
   <div class="sec-title"><h3>Pick a game</h3><span>tap to start</span></div>
   <section class="games" id="games"></section>

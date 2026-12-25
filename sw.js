@@ -1,5 +1,5 @@
 /* PlayDuel service worker — precache the whole app shell for offline play */
-const VERSION = 'playduel-v1.1.0-ads1';
+const VERSION = 'playduel-v1.2.0-iphone-ads1';
 const ASSETS = [
   './',
   './index.html',
@@ -27,6 +27,13 @@ const ASSETS = [
   './js/games/tiletangle.js',
   './js/games/chromaclash.js',
   './js/games/partydeck.js',
+  './js/games/bibletrivia.js',
+  './js/games/versle.js',
+  './js/games/turbocircuit.js',
+  './js/games/apexgp.js',
+  './js/bible-qb.js',
+  './js/versle-data.js',
+  './js/vendor/qrcode.js',
   './js/words.js',
   './js/words-ext.js',
   './icons/mark.svg',
