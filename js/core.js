@@ -71,6 +71,30 @@
     }
   };
 
+  /* ---------------- QR codes (vendored qrcode-generator, MIT) ---------------- */
+  PD.qr = {
+    svg(text, ecl) {
+      if (!text || typeof window.qrcode !== 'function') return '';
+      try {
+        if (window.qrcode.stringToBytesFuncs && window.qrcode.stringToBytesFuncs['UTF-8']) {
+          window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs['UTF-8'];
+        }
+        const qr = window.qrcode(0, ecl || 'M');
+        qr.addData(String(text));
+        qr.make();
+        return qr.createSvgTag({ cellSize: 3, margin: 1, scalable: true });
+      } catch (e) { return ''; }
+    },
+    into(el, text, ecl) {
+      if (!el) return false;
+      const svg = this.svg(text, ecl);
+      if (!svg) { el.innerHTML = ''; el.hidden = true; return false; }
+      el.innerHTML = svg;
+      el.hidden = false;
+      return true;
+    }
+  };
+
   /* ---------------- deterministic rng ---------------- */
   PD.hash = function (str) {
     let h = 1779033703 ^ str.length;

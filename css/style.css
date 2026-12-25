@@ -229,6 +229,14 @@ a { color: inherit; text-decoration: none; }
   border-radius: 12px; padding: 8px 10px; word-break: break-all; max-height: 52px; overflow: hidden; margin-bottom: 10px;
   user-select: text; -webkit-user-select: text;
 }
+.qrbox {
+  width: 148px; height: 148px; margin: 2px auto 8px; padding: 7px; background: #fff; border-radius: 16px;
+  border: 1.5px solid var(--line); box-shadow: 0 6px 16px rgba(30, 34, 90, .08); display: block;
+}
+.qrbox[hidden] { display: none; }
+.qrbox svg { width: 100%; height: 100%; display: block; shape-rendering: crispEdges; }
+.qrcap { font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; margin: -4px 0 10px; }
+.qrcap[hidden] { display: none; }
 .share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .share-grid .btn { padding: 12px 8px; font-size: 13px; }
 .share-note { font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.45; margin: 10px 2px 0; text-align: center; }

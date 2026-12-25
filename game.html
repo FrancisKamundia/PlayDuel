@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PlayDuel">
 <meta property="og:title" content="PlayDuel — you've got a game invite!">
-<meta property="og:description" content="Tap to open the game, type your name and play your turn. 7 mini-games — Cup Pong, Archery, Darts, Mini Golf, Sea Battle, Mancala and Basketball.">
+<meta property="og:description" content="Tap to open the game, type your name and play your turn. 16 mini-games — Cup Pong, Darts, Mini Golf, Sea Battle, Mancala, Basketball, Quiz Rush, Doodle Duel, Bank Shot, Lane Rush, Gambit, Word Swarm, Tile Tangle, Chroma Clash and Party Deck.">
 <meta property="og:url" content="https://franciskamundia.github.io/PlayDuel/game.html">
 <meta property="og:image" content="https://franciskamundia.github.io/PlayDuel/icons/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -95,6 +95,8 @@
         <div><h2 id="shareTitle">Send your move</h2><p class="sub" id="shareSub"></p></div>
       </div>
       <div class="link-box" id="shareLink"></div>
+      <div class="qrbox" id="shareQr" hidden></div>
+      <p class="qrcap" id="shareQrCap" hidden>Scan to open on another phone</p>
       <div class="share-grid">
         <button class="btn primary" id="shareBtn" style="grid-column:1/-1">📤 Share link</button>
         <button class="btn" id="copyBtn">📋 Copy link</button>
@@ -119,6 +121,7 @@
         <input id="invName" maxlength="14" autocomplete="off" spellcheck="false">
       </div>
       <div class="link-box" id="invLink"></div>
+      <div class="qrbox" id="invQr" hidden></div>
       <button class="btn primary" id="invWa">💬 Send WhatsApp invite</button>
       <div class="btn-row">
         <button class="btn ghost" id="invCopy">📋 Copy invite</button>
@@ -176,6 +179,7 @@
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<script src="js/vendor/qrcode.js"></script>
 <script src="js/core.js"></script>
 <script src="js/catalog.js"></script>
 <script src="js/shell.js"></script>

@@ -127,6 +127,8 @@
     $('#shareTitle').textContent = 'Send your move to ' + nextName;
     $('#shareSub').textContent = 'Your turn is done. Send the link in any chat — they take their turn and send one back.';
     $('#shareLink').textContent = S.shareUrl;
+    const qrOk = PD.qr.into($('#shareQr'), S.shareUrl);
+    const qrCap = $('#shareQrCap'); if (qrCap) qrCap.hidden = !qrOk;
     $('#shareOv').hidden = false;
     PD.sfx('score');
   }
@@ -167,6 +169,7 @@
     S.invUrl = inv.url;
     S.invText = '⚔️ ' + me + ' challenged you to ' + cat.name + ' on PlayDuel! Tap to play — you go first: ' + inv.url;
     $('#invLink').textContent = inv.url;
+    PD.qr.into($('#invQr'), inv.url);
   }
   function openInviteDialog(name) {
     $('#invTile').style.background = 'linear-gradient(135deg,' + cat.c1 + ',' + cat.c2 + ')';
@@ -188,6 +191,7 @@
       $('#invLink').textContent = 'Open PlayDuel from its public web address to send invites.';
       S.invUrl = ''; S.invText = '';
       $('#invCopy').hidden = true;
+      const iq = $('#invQr'); if (iq) { iq.innerHTML = ''; iq.hidden = true; }
     }
   }
   $('#invName').addEventListener('input', () => { if (PD.link.shareable()) buildInvite(); });
@@ -450,8 +454,27 @@
     });
   }
 
+  function loadScript(src, check, msg) {
+    return new Promise((resolve, reject) => {
+      if (check()) { resolve(); return; }
+      const sc = document.createElement('script');
+      sc.src = src;
+      sc.onload = () => check() ? resolve() : reject(new Error(msg));
+      sc.onerror = () => reject(new Error(msg));
+      document.head.appendChild(sc);
+    });
+  }
+  function loadWords(item) {
+    return loadScript('js/words.js', () => !!window.PD_WORDS, 'failed to load dictionary').then(() => {
+      if (item.words !== 'full') return null;
+      return loadScript('js/words-ext.js', () => !!window.PD_WORDS_EXT, 'failed to load dictionary');
+    });
+  }
+
   ensureGame(gameId).then(mod => {
     S.game = mod;
+    return cat.words ? loadWords(cat) : null;
+  }).then(() => {
     const token = q.get('m');
     const play = q.get('play');
     if (token) {

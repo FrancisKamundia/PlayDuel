@@ -44,6 +44,60 @@
       c1: '#f97316', c2: '#f43f5e',
       how: 'Drag toward the hoop and release to shoot. 45 seconds on the clock — score more points than your rival. Shots from behind the arc are worth 3.',
       icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="25" cy="35" r="16" fill="#fff"/><path d="M25 19c6.5 8.5 6.5 23.5 0 32M9 35h32M12.5 25c8 6 17 6 25 0M12.5 45c8-6 17-6 25 0" fill="none" stroke="#f97316" stroke-width="2.4"/><path d="M42 20h16M46 20v9h11v-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    },
+    {
+      id: 'quizrush', name: 'Quiz Rush', tag: 'Seven questions, sharpest brain wins',
+      c1: '#7c3aed', c2: '#f59e0b',
+      how: 'Answer 7 multiple-choice questions. You and your rival get the exact same set — you answer all seven, then it is their turn on the same questions. Most correct answers wins; a tie is a draw.',
+      icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="20" fill="#fff"/><path d="M24.5 27.5c0-4.6 3.3-7.8 7.7-7.8 4.4 0 7.5 2.9 7.5 6.8 0 3-1.7 4.8-4 6.2-2 1.2-2.9 2.3-2.9 4.3" fill="none" stroke="#7c3aed" stroke-width="4.4" stroke-linecap="round"/><circle cx="32.8" cy="45" r="3" fill="#7c3aed"/><path d="M11 9l6 7M53 9l-6 7M8 28h6M50 28h6" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>'
+    },
+    {
+      id: 'doodleduel', name: 'Doodle Duel', tag: 'Sketch it, guess it, swap roles',
+      c1: '#0d9488', c2: '#f97316',
+      how: 'You get a secret word and 45 seconds to sketch it with your finger. Then your rival picks which of four words it is — a right guess scores a point for both of you. Two rounds, one drawing each.',
+      icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 40c4-14 10-18 14-8s8 4 12-6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M34 54 40 36l20-24 8 7-20 24z" fill="#fff"/><path d="M34 54l6-18 8 7z" fill="#fde68a"/><path d="M60 12l8 7" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/></svg>'
+    },
+    {
+      id: 'bankshot', name: 'Bank Shot', tag: 'Quick Pool, 8-Ball & 9-Ball on one table',
+      c1: '#166534', c2: '#ca8a04',
+      how: 'Pull back from the cue ball and release to shoot. Tap the tabs on the table to pick Quick Pool (first to sink five), 8-Ball (clear your group, then the black) or 9-Ball (always hit the lowest ball; sink the nine to win). Scratch and your rival gets ball-in-hand.',
+      icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="23" cy="39" r="15" fill="#fff"/><circle cx="23" cy="39" r="6.2" fill="#166534"/><path d="M34 30 57 11" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/><path d="M50 8l9 3-3 9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    },
+    {
+      id: 'lanerush', name: 'Lane Rush', tag: '30 seconds, dodge the traffic, go far',
+      c1: '#db2777', c2: '#4f46e5',
+      how: 'Drag left and right to steer through traffic for 30 seconds — distance is your score. Your rival drives the exact same course, so whoever gets further wins.',
+      icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="21" y="17" width="22" height="34" rx="8" fill="#fff"/><rect x="26" y="23" width="12" height="10" rx="3" fill="#4f46e5"/><rect x="26" y="39" width="12" height="6" rx="3" fill="#4f46e5"/><circle cx="18.5" cy="25" r="3.6" fill="#fff"/><circle cx="45.5" cy="25" r="3.6" fill="#fff"/><circle cx="18.5" cy="43" r="3.6" fill="#fff"/><circle cx="45.5" cy="43" r="3.6" fill="#fff"/><path d="M32 6v6" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>'
+    },
+    {
+      id: 'gambit', name: 'Gambit', tag: 'Real chess, full rules, versus the computer or a friend',
+      c1: '#78350f', c2: '#d97706',
+      how: 'Tap a piece, then tap a highlighted square. Castling, en passant and promotion all work — a pawn that reaches the last rank becomes a queen. Checkmate, stalemate or a bare-king ending finishes the game.',
+      icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 14h7v5h4.5v-5h5v5H41v-5h7v14l-4.5 4v17l4.5 5v5H20v-5l4.5-5V32L20 28z" fill="#fff"/></svg>'
+    },
+    {
+      id: 'wordswarm', name: 'Word Swarm', tag: 'Drag letters, hunt words, 75 seconds', words: true,
+      c1: '#1d4ed8', c2: '#22d3ee',
+      how: 'Swipe across touching letters (diagonals count) to build words of 3+ letters. Longer words score more: 3 letters = 10, 4 = 20, 5 = 35, 6 = 55, 7 = 80, 8 = 110. You get 75 seconds; your rival plays the same grid.',
+      icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="7" width="20" height="20" rx="5" fill="#fff"/><rect x="31" y="7" width="20" height="20" rx="5" fill="#fff" opacity=".8"/><rect x="7" y="31" width="20" height="20" rx="5" fill="#fff" opacity=".8"/><circle cx="41" cy="41" r="9.5" fill="none" stroke="#fff" stroke-width="4.2"/><path d="M48 48l9 9" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></svg>'
+    },
+    {
+      id: 'tiletangle', name: 'Tile Tangle', tag: 'Crossword showdown from a rack of seven', words: 'full',
+      c1: '#be123c', c2: '#fb923c',
+      how: 'Tap a tile, then a square, to build a word off the tiles already on the board. Every word you make must be real and connected. Double and triple squares multiply your score; use all seven tiles in one go for +25. When the bag is empty, a pass ends the game.',
+      icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="17" height="17" rx="4" fill="#fff"/><rect x="28" y="10" width="17" height="17" rx="4" fill="#fff"/><rect x="28" y="30" width="17" height="17" rx="4" fill="#fff"/><rect x="48" y="30" width="9" height="17" rx="4" fill="#fff" opacity=".7"/><rect x="8" y="30" width="17" height="17" rx="4" fill="#fff" opacity=".55"/><rect x="28" y="50" width="17" height="7" rx="3" fill="#fff" opacity=".45"/></svg>'
+    },
+    {
+      id: 'chromaclash', name: 'Chroma Clash', tag: 'Shed your hand: four seats, 2v2 partners option',
+      c1: '#0f766e', c2: '#e11d48',
+      how: 'Match the top card by colour or symbol. Skip, Reverse and +2 hit the next seat, Wild lets you pick the colour. First to play every card wins. Flip the table bar between Classic and 2v2 Partners so you and your partner share a team.',
+      icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-16 24 26)"><rect x="12" y="10" width="24" height="34" rx="5" fill="#fff"/><circle cx="24" cy="27" r="6.5" fill="#0f766e"/></g><g transform="rotate(14 42 36)"><rect x="30" y="20" width="24" height="34" rx="5" fill="#fff" opacity=".92"/><path d="M42 28l8 0 0 8-8 0z" fill="#e11d48"/><circle cx="42" cy="44" r="4.4" fill="#e11d48"/></g></svg>'
+    },
+    {
+      id: 'partydeck', name: 'Party Deck', tag: 'Two party games for you, a friend and a bot',
+      c1: '#9333ea', c2: '#06b6d4',
+      how: 'Fib Finder: invent a fake answer to a strange-but-true question, then vote for the real one — you score for fooling people and for spotting the truth. Odd One Out: three players, one has a different word; give a clue, then catch the imposter. Pick a game on the first screen.',
+      icon: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="21" cy="23" r="11" fill="#fff"/><circle cx="44" cy="28" r="8.5" fill="#fff" opacity=".85"/><path d="M21 34c0 9-7 10-7 17M44 36c0 7 6 8 6 15" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M11 14l4 4M32 17l3-4M51 15l4 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'
     }
   ];
   PD.gameById = function (id) {

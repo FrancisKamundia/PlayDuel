@@ -2,7 +2,7 @@
   "id": "./",
   "name": "PlayDuel — Mini-games with friends",
   "short_name": "PlayDuel",
-  "description": "Seven messenger-style mini-games for you and your friends: Cup Pong, Archery, Darts, Mini Golf, Sea Battle, Mancala and Basketball. Play vs the computer, pass the phone, or send a turn link in any chat app.",
+  "description": "Sixteen messenger-style mini-games for you and your friends: Cup Pong, Darts, Mini Golf, Sea Battle, Mancala, Basketball, Quiz Rush, Doodle Duel, Bank Shot pool, Lane Rush, Gambit chess, Word Swarm, Tile Tangle, Chroma Clash and Party Deck. Play vs the computer, pass the phone, or send a turn link in any chat app.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

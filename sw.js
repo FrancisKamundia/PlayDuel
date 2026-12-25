@@ -1,5 +1,5 @@
 /* PlayDuel service worker — precache the whole app shell for offline play */
-const VERSION = 'playduel-v1.0.2';
+const VERSION = 'playduel-v1.1.0';
 const ASSETS = [
   './',
   './index.html',
@@ -17,6 +17,17 @@ const ASSETS = [
   './js/games/seabattle.js',
   './js/games/mancala.js',
   './js/games/basketball.js',
+  './js/games/quizrush.js',
+  './js/games/doodleduel.js',
+  './js/games/bankshot.js',
+  './js/games/lanerush.js',
+  './js/games/gambit.js',
+  './js/games/wordswarm.js',
+  './js/games/tiletangle.js',
+  './js/games/chromaclash.js',
+  './js/games/partydeck.js',
+  './js/words.js',
+  './js/words-ext.js',
   './icons/mark.svg',
   './icons/favicon.png',
   './icons/apple-touch-icon.png',
