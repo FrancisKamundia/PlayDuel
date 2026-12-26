@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e14">
+  <meta name="description" content="Live scores, box scores and free pick'em for the Kenya National Basketball League.">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Umoja Basketball">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon-180.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="static/icons/favicon-48.png">
+  <title>League · KNB</title>
+  <link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18"/>
+            <path d="M12 3v18"/>
+            <path d="M5.6 5.6c3.6 3.6 3.6 9.2 0 12.8"/>
+            <path d="M18.4 5.6c-3.6 3.6-3.6 9.2 0 12.8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Umoja</strong>
+          <small>Basketball App</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="install-app" class="install-btn" type="button" hidden>Install</button>
+        <span class="live-dot"></span>
+        <span class="tiny">Live</span>
+      </div>
+    </header>
+
+    
+    <div class="demo-banner" role="note">
+      Demo build — matchday results, fantasy and picks are simulated. KNBL 2026 standings, playoffs and history via afrobasket.com. Sign-in uses a demo code and is not a real account. Static preview — sign-in, free bets and squads are kept in this browser only.
+    </div>
+    
+
+    <main class="content">
+      
+<section class="hero">
+  <div class="eyebrow">KBF Premier League · 2026</div>
+  <h1>League</h1>
+  <p class="sub">Standings, playoffs, awards and history from afrobasket.com.</p>
+</section>
+
+<div class="card champ-card">
+  <div class="section-head inline">
+    <h2>2026 Champions</h2>
+    <span class="pill final">Final 3–0</span>
+  </div>
+  <div class="champ-name">Nairobi City Thunder</div>
+  <p class="small muted" style="margin:0 0 12px">Nairobi City Thunder beat Kenya Ports Authority 3–0 · Kenya Basketball Federation Men&#39;s Premier League</p>
+  <div class="stat-grid">
+    <div class="stat">
+      <span class="stat-value">22–0</span>
+      <span class="stat-label">Regular season</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">3–0</span>
+      <span class="stat-label">Final series</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">8</span>
+      <span class="stat-label">Playoff teams</span>
+    </div>
+  </div>
+  <p class="tiny muted" style="margin:12px 0 0">90 domestic matches unbeaten over the last three seasons. Basketball Africa League 2026: Nairobi City Thunder finished 5th (2–3 in Group B).</p>
+</div>
+
+<div class="section-head">
+  <h2>Awards</h2>
+  <span class="tiny muted">2025/26</span>
+</div>
+<div class="card">
+  
+  <div class="award-row">
+    <span class="leader-name">
+      Derrick Ogechi
+      <small>Nairobi City Thunder</small>
+    </span>
+    <span class="chip">League MVP (2025/26)</span>
+  </div>
+  
+  <div class="award-row">
+    <span class="leader-name">
+      Tylor Ongwae
+      <small>Nairobi City Thunder</small>
+    </span>
+    <span class="chip">Finals MVP</span>
+  </div>
+  
+  <div class="award-row">
+    <span class="leader-name">
+      Bradley Ibs
+      <small>Nairobi City Thunder</small>
+    </span>
+    <span class="chip">Coach of the Year</span>
+  </div>
+  
+  <div class="award-row">
+    <span class="leader-name">
+      Jason Keseng
+      <small>Kenya Ports Authority</small>
+    </span>
+    <span class="chip">Most Defensive Player</span>
+  </div>
+  
+</div>
+
+<div class="section-head">
+  <h2>Final standings</h2>
+  <span class="tiny muted">Updated 3 Sep 2026</span>
+</div>
+<div class="card">
+  <table class="standings">
+    <tbody>
+      
+      <tr>
+        <td class="rank">1</td>
+        <td class="team-cell">
+          <span class="dot" style="--c: #ff6a2b"></span>
+          Nairobi City Thunder
+          <span class="muted tiny">Beat KPA 3–0 in the Final</span>
+        </td>
+        <td class="num strong">22–0</td>
+        <td class="num tiny muted">1.000</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">2</td>
+        <td class="team-cell">
+          <span class="dot" style="--c: #1ed28a"></span>
+          Kenya Ports Authority
+          <span class="muted tiny">Lost to Thunder 0–3 in the Final</span>
+        </td>
+        <td class="num strong">19–3</td>
+        <td class="num tiny muted">0.864</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">3</td>
+        <td class="team-cell">
+          <span class="dot" style="--c: #1ed28a"></span>
+          Equity Dumas
+          <span class="muted tiny">Lost to KPA 0–3 in the Semifinals</span>
+        </td>
+        <td class="num strong">13–9</td>
+        <td class="num tiny muted">0.591</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">4</td>
+        <td class="team-cell">
+          <span class="dot" style="--c: #1ed28a"></span>
+          Stanbic Shields
+          <span class="muted tiny">Lost to Thunder 0–3 in the Semifinals</span>
+        </td>
+        <td class="num strong">12–10</td>
+        <td class="num tiny muted">0.545</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">5</td>
+        <td class="team-cell">
+          <span class="dot" style="--c: #1ed28a"></span>
+          Ulinzi Warriors
+          <span class="muted tiny">Lost to Stanbic Shields in the Quarterfinals</span>
+        </td>
+        <td class="num strong">11–11</td>
+        <td class="num tiny muted">0.500</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">6</td>
+        <td class="team-cell">
+          <span class="dot" style="--c: #1ed28a"></span>
+          Umoja Basketball Team
+          <span class="muted tiny">Lost to Equity Dumas in the Quarterfinals</span>
+        </td>
+        <td class="num strong">11–11</td>
+        <td class="num tiny muted">0.500</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">7</td>
+        <td class="team-cell">
+          <span class="dot" style="--c: #1ed28a"></span>
+          Strathmore Blades
+          <span class="muted tiny">Lost to KPA in the Quarterfinals</span>
+        </td>
+        <td class="num strong">10–12</td>
+        <td class="num tiny muted">0.455</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">8</td>
+        <td class="team-cell">
+          <span class="dot" style="--c: #1ed28a"></span>
+          Kisumu Lakeside
+          <span class="muted tiny">Lost to Thunder in the Quarterfinals</span>
+        </td>
+        <td class="num strong">9–13</td>
+        <td class="num tiny muted">0.409</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">9</td>
+        <td class="team-cell">
+          <span class="dot" style="--c: #8a97a8"></span>
+          Eldonets
+          <span class="muted tiny">Did not qualify</span>
+        </td>
+        <td class="num strong">8–13</td>
+        <td class="num tiny muted">0.381</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">10</td>
+        <td class="team-cell">
+          <span class="dot" style="--c: #8a97a8"></span>
+          University of Nairobi Terrorists
+          <span class="muted tiny">Did not qualify</span>
+        </td>
+        <td class="num strong">7–15</td>
+        <td class="num tiny muted">0.318</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">11</td>
+        <td class="team-cell">
+          <span class="dot" style="--c: #8a97a8"></span>
+          A.N.U. Wolfpacks
+          <span class="muted tiny">Did not qualify</span>
+        </td>
+        <td class="num strong">6–16</td>
+        <td class="num tiny muted">0.273</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">12</td>
+        <td class="team-cell">
+          <span class="dot" style="--c: #8a97a8"></span>
+          Moischers
+          <span class="muted tiny">Did not qualify</span>
+        </td>
+        <td class="num strong">4–18</td>
+        <td class="num tiny muted">0.182</td>
+      </tr>
+      
+    </tbody>
+  </table>
+  <p class="tiny muted" style="margin:10px 0 0">Regular season 22 games · Top 8 reached the playoffs · Green dot = playoffs, orange = finalists.</p>
+</div>
+
+<div class="section-head">
+  <h2>Playoffs</h2>
+</div>
+
+<div class="card">
+  <div class="section-head inline">
+    <h2>Quarterfinals</h2>
+  </div>
+  
+  <p class="tiny muted" style="margin:-6px 0 10px">Quarterfinal series scores are not recorded on afrobasket.com.</p>
+  
+  
+  <div class="series">
+    <div class="series-head">
+      <div class="series-teams">
+        <span class="series-winner">Nairobi City Thunder</span>
+        <em>def.</em>
+        <span class="series-loser">Kisumu Lakeside</span>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+  <div class="series">
+    <div class="series-head">
+      <div class="series-teams">
+        <span class="series-winner">Stanbic Shields</span>
+        <em>def.</em>
+        <span class="series-loser">Ulinzi Warriors</span>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+  <div class="series">
+    <div class="series-head">
+      <div class="series-teams">
+        <span class="series-winner">Kenya Ports Authority</span>
+        <em>def.</em>
+        <span class="series-loser">Strathmore Blades</span>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+  <div class="series">
+    <div class="series-head">
+      <div class="series-teams">
+        <span class="series-winner">Equity Dumas</span>
+        <em>def.</em>
+        <span class="series-loser">Umoja Basketball Team</span>
+      </div>
+      
+    </div>
+    
+  </div>
+  
+</div>
+
+<div class="card">
+  <div class="section-head inline">
+    <h2>Semifinals</h2>
+  </div>
+  
+  
+  <div class="series">
+    <div class="series-head">
+      <div class="series-teams">
+        <span class="series-winner">Nairobi City Thunder</span>
+        <em>def.</em>
+        <span class="series-loser">Stanbic Shields</span>
+      </div>
+      <span class="chip">3–0</span>
+    </div>
+    
+    <div class="chip-row">
+      
+      <span class="chip">Game 1 · Thunder 82–65 Shields</span>
+      
+      <span class="chip">Game 3 · Thunder 88–65 Shields</span>
+      
+    </div>
+    
+  </div>
+  
+  <div class="series">
+    <div class="series-head">
+      <div class="series-teams">
+        <span class="series-winner">Kenya Ports Authority</span>
+        <em>def.</em>
+        <span class="series-loser">Equity Dumas</span>
+      </div>
+      <span class="chip">3–0</span>
+    </div>
+    
+    <div class="chip-row">
+      
+      <span class="chip">Game 1 · KPA 87–56 Dumas</span>
+      
+      <span class="chip">Game 3 · KPA 82–56 Dumas</span>
+      
+    </div>
+    
+  </div>
+  
+</div>
+
+<div class="card">
+  <div class="section-head inline">
+    <h2>Final</h2>
+  </div>
+  
+  
+  <div class="series">
+    <div class="series-head">
+      <div class="series-teams">
+        <span class="series-winner">Nairobi City Thunder</span>
+        <em>def.</em>
+        <span class="series-loser">Kenya Ports Authority</span>
+      </div>
+      <span class="chip">3–0</span>
+    </div>
+    
+    <div class="chip-row">
+      
+      <span class="chip">Game 1 · Thunder 78–67 KPA</span>
+      
+      <span class="chip">Game 2 · Thunder 72–63 KPA</span>
+      
+      <span class="chip">Game 3 · Thunder 74–70 KPA · 7 Oct 2026 · Kasarani Indoor Arena</span>
+      
+    </div>
+    
+  </div>
+  
+</div>
+
+
+<div class="section-head">
+  <h2>Final · Game 3</h2>
+  <span class="tiny muted">7 Oct 2026 · Kasarani Indoor Arena</span>
+</div>
+<div class="card">
+  <div class="periods" style="margin-top:0">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th>
+          <th class="tot">T</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="pside">NCT</td>
+          <td>18</td><td>11</td><td>24</td><td>21</td>
+          <td class="tot">74</td>
+        </tr>
+        
+        <tr>
+          <td class="pside">KPA</td>
+          <td>27</td><td>8</td><td>13</td><td>22</td>
+          <td class="tot">70</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="scorer-head">Nairobi City Thunder</div>
+  
+  <div class="leader-row">
+    <span class="leader-name">Tylor Ongwae</span>
+    <span class="leader-value">24</span>
+  </div>
+  
+  <div class="leader-row">
+    <span class="leader-name">Derrick Ogechi</span>
+    <span class="leader-value">13</span>
+  </div>
+  
+  <div class="leader-row">
+    <span class="leader-name">Eugene Adera</span>
+    <span class="leader-value">12</span>
+  </div>
+  
+  <div class="leader-row">
+    <span class="leader-name">Garang Diing</span>
+    <span class="leader-value">11</span>
+  </div>
+  
+  
+  <div class="scorer-head">Kenya Ports Authority</div>
+  
+  <div class="leader-row">
+    <span class="leader-name">Salimu Kisulu</span>
+    <span class="leader-value">17</span>
+  </div>
+  
+  <div class="leader-row">
+    <span class="leader-name">Tobias Odhiambo</span>
+    <span class="leader-value">13</span>
+  </div>
+  
+  <div class="leader-row">
+    <span class="leader-name">Jshin Brownlee</span>
+    <span class="leader-value">12</span>
+  </div>
+  
+  
+  <p class="tiny muted" style="margin:12px 0 0">KPA led 27–18 after Q1 and 35–29 at half-time. Thunder won Q3 24–13 to lead 53–48, and KPA took Q4 22–21.</p>
+</div>
+
+<div class="section-head">
+  <h2>Nairobi City Thunder roster</h2>
+  <span class="tiny muted">Coach Brad Ibs</span>
+</div>
+<div class="card">
+  <div class="stat-grid">
+    <div class="stat">
+      <span class="stat-value">200.2</span>
+      <span class="stat-label">Avg height (cm)</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">28.7</span>
+      <span class="stat-label">Avg age</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">6</span>
+      <span class="stat-label">Imports</span>
+    </div>
+  </div>
+  <table class="stats roster-table" style="margin-top:10px">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Player</th>
+        <th>Pos</th>
+        <th>Ht</th>
+        <th>Age</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="jersey">1</td>
+        <td class="pname">
+          Josh Nzeakor
+          <small>Nigerian-USA / KOS · from Bashkimi</small>
+        </td>
+        <td>C</td>
+        <td>203 cm</td>
+        <td>29</td>
+      </tr>
+      
+      <tr>
+        <td class="jersey">11</td>
+        <td class="pname">
+          Eugene Adera
+          <small>Kenyan · from KPA</small>
+        </td>
+        <td>SG</td>
+        <td>203 cm</td>
+        <td>29</td>
+      </tr>
+      
+      <tr>
+        <td class="jersey">12</td>
+        <td class="pname">
+          Tylor Ongwae
+          <small>Kenyan / GER · from Chemnitz</small>
+        </td>
+        <td>F</td>
+        <td>201 cm</td>
+        <td>35</td>
+      </tr>
+      
+      <tr>
+        <td class="jersey">2</td>
+        <td class="pname">
+          Derrick Ogechi
+          <small>Kenyan / ESP · from Cordoba CB</small>
+        </td>
+        <td>G</td>
+        <td>190 cm</td>
+        <td>28</td>
+      </tr>
+      
+      <tr>
+        <td class="jersey">10</td>
+        <td class="pname">
+          Albert Odero
+          <small>USA-Kenyan / RWA · from Tigers</small>
+        </td>
+        <td>G</td>
+        <td>193 cm</td>
+        <td>29</td>
+      </tr>
+      
+      <tr>
+        <td class="jersey">2</td>
+        <td class="pname">
+          Garang Ding
+          <small>South Sudanese · no former team listed</small>
+        </td>
+        <td>F</td>
+        <td>203 cm</td>
+        <td>25</td>
+      </tr>
+      
+      <tr>
+        <td class="jersey">1</td>
+        <td class="pname">
+          Shaheed Davis
+          <small>USA / CHI · from Los Leones</small>
+        </td>
+        <td>PF</td>
+        <td>206 cm</td>
+        <td>32</td>
+      </tr>
+      
+      <tr>
+        <td class="jersey">12</td>
+        <td class="pname">
+          Mahamane Coulibaly
+          <small>Mali / IVO · from JCA</small>
+        </td>
+        <td>C</td>
+        <td>206 cm</td>
+        <td>25</td>
+      </tr>
+      
+      <tr>
+        <td class="jersey">—</td>
+        <td class="pname">
+          Nuradin Aden
+          <small>USA-Somalian / ARM · from Olympavan</small>
+        </td>
+        <td>F</td>
+        <td>198 cm</td>
+        <td>24</td>
+      </tr>
+      
+      <tr>
+        <td class="jersey">15</td>
+        <td class="pname">
+          Ariell Okall Koranga
+          <small>Kenyan / UGA · from Blazers</small>
+        </td>
+        <td>F</td>
+        <td>206 cm</td>
+        <td>36</td>
+      </tr>
+      
+      <tr>
+        <td class="jersey">13</td>
+        <td class="pname">
+          Bramel Mwombe
+          <small>Kenyan · from KPA</small>
+        </td>
+        <td>C</td>
+        <td>208 cm</td>
+        <td>28</td>
+      </tr>
+      
+      <tr>
+        <td class="jersey">34</td>
+        <td class="pname">
+          Faheem Juma
+          <small>Kenyan · from Equity Dumas</small>
+        </td>
+        <td>F</td>
+        <td>201 cm</td>
+        <td>33</td>
+      </tr>
+      
+      <tr>
+        <td class="jersey">5</td>
+        <td class="pname">
+          Powell Owino
+          <small>Kenyan · no former team listed</small>
+        </td>
+        <td>G</td>
+        <td>185 cm</td>
+        <td>20</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+<div class="section-head">
+  <h2>Transfers</h2>
+</div>
+<div class="card">
+  <div class="scorer-head" style="margin-top:0">Arrived</div>
+  
+  <div class="leader-row">
+    <span class="leader-name">
+      Josh Nzeakor
+      <small>11.8 ppg</small>
+    </span>
+    <span class="tiny muted">from Hapoel Safed Galil</span>
+  </div>
+  
+  <div class="leader-row">
+    <span class="leader-name">
+      Albert Odero
+      <small>11.5 ppg</small>
+    </span>
+    <span class="tiny muted">from Tigers</span>
+  </div>
+  
+  <div class="leader-row">
+    <span class="leader-name">
+      Mahamane Coulibaly
+      
+    </span>
+    <span class="tiny muted">from JCA</span>
+  </div>
+  
+  <div class="leader-row">
+    <span class="leader-name">
+      Nuradin Aden
+      
+    </span>
+    <span class="tiny muted">from Olympavan</span>
+  </div>
+  
+  <div class="scorer-head">Left</div>
+  
+  <div class="leader-row">
+    <span class="leader-name">
+      Lance Thomas
+      <small>14.5 ppg</small>
+    </span>
+    <span class="tiny muted">to Bora</span>
+  </div>
+  
+  <div class="leader-row">
+    <span class="leader-name">
+      Ater Majok
+      <small>9.5 ppg</small>
+    </span>
+    <span class="tiny muted">to Dar City</span>
+  </div>
+  
+  <div class="leader-row">
+    <span class="leader-name">
+      David Deng-Kongor
+      <small>7.0 ppg</small>
+    </span>
+    <span class="tiny muted">club not listed</span>
+  </div>
+  
+  <div class="leader-row">
+    <span class="leader-name">
+      Chase Adams
+      <small>4.3 ppg</small>
+    </span>
+    <span class="tiny muted">club not listed</span>
+  </div>
+  
+</div>
+
+<div class="section-head">
+  <h2>League history</h2>
+</div>
+<div class="card">
+  <table class="standings">
+    <tbody>
+      
+      <tr>
+        <td class="season-cell">2021-22</td>
+        <td class="team-cell">
+          Not held
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="season-cell">2022-23</td>
+        <td class="team-cell">
+          Kenya Ports Authority
+          
+          <span class="muted tiny">beat Equity Dumas 3–0 · Regular season: Kenya Ports Authority</span>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="season-cell">2023-24</td>
+        <td class="team-cell">
+          Nairobi City Thunder
+          
+          <span class="muted tiny">beat Kenya Ports Authority 2–0 · Regular season: Nairobi City Thunder</span>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="season-cell">2024-25</td>
+        <td class="team-cell">
+          Nairobi City Thunder
+          
+          <span class="muted tiny">beat Kenya Ports Authority 3–0 · Regular season: Nairobi City Thunder</span>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="season-cell">2025-26</td>
+        <td class="team-cell">
+          Nairobi City Thunder
+          
+          <span class="muted tiny">beat Kenya Ports Authority 3–0 · Regular season: Nairobi City Thunder</span>
+          
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+  <div class="chip-row">
+    
+    <span class="chip">Nairobi City Thunder · 3 titles (2023-24, 2024-25, 2025-26)</span>
+    
+    <span class="chip">Kenya Ports Authority · 1 title (2022-23)</span>
+    
+  </div>
+</div>
+
+<div class="section-head">
+  <h2>2025 season</h2>
+  <span class="tiny muted">Previous title</span>
+</div>
+<div class="card">
+  <p class="strong" style="margin:0 0 4px">Nairobi City Thunder beat Kenya Ports Authority 3–0</p>
+  <div class="chip-row" style="margin-top:6px">
+    
+    <span class="chip">Game 1 · Thunder 81–47 KPA</span>
+    
+    <span class="chip">Game 2 · Thunder 93–79 KPA</span>
+    
+    <span class="chip">Game 3 · Thunder 80–43 KPA</span>
+    
+  </div>
+  <p class="tiny muted" style="margin:10px 0 0">
+    Semifinals:
+    Nairobi City Thunder 3–0 Umoja Basketball Team · Kenya Ports Authority 3–2 Ulinzi Warriors
+  </p>
+  <table class="standings" style="margin-top:10px">
+    <tbody>
+      
+      <tr>
+        <td class="rank">1</td>
+        <td class="team-cell">Nairobi City Thunder</td>
+        <td class="num strong">22–0</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">2</td>
+        <td class="team-cell">Kenya Ports Authority</td>
+        <td class="num strong">18–4</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">3</td>
+        <td class="team-cell">Ulinzi Warriors</td>
+        <td class="num strong">14–8</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">4</td>
+        <td class="team-cell">Umoja Basketball Team</td>
+        <td class="num strong">12–10</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">5</td>
+        <td class="team-cell">Equity Dumas</td>
+        <td class="num strong">12–10</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">6</td>
+        <td class="team-cell">Eldonets</td>
+        <td class="num strong">10–12</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">7</td>
+        <td class="team-cell">University of Nairobi Terrorists</td>
+        <td class="num strong">10–12</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">8</td>
+        <td class="team-cell">Strathmore Blades</td>
+        <td class="num strong">8–14</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">9</td>
+        <td class="team-cell">Stanbic Shields</td>
+        <td class="num strong">8–14</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">10</td>
+        <td class="team-cell">A.N.U. Wolfpacks</td>
+        <td class="num strong">7–15</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">11</td>
+        <td class="team-cell">United States International</td>
+        <td class="num strong">6–15</td>
+      </tr>
+      
+      <tr>
+        <td class="rank">12</td>
+        <td class="team-cell">NBK Phoenix</td>
+        <td class="num strong">6–16</td>
+      </tr>
+      
+    </tbody>
+  </table>
+  <p class="tiny muted" style="margin:10px 0 0">The 2025 title extended Thunder&#39;s unbeaten run to 82 games.</p>
+</div>
+
+<div class="section-head">
+  <h2>KNBL news</h2>
+  <span class="tiny muted">via afrobasket.com</span>
+</div>
+
+<a class="card news-item" href="https://www.afrobasket.com/Kenya/news/1034778/KBF-Premier-League-Thunder-Rally-Past-KPA-to-Complete-Three-Peat" target="_blank" rel="noopener">
+  <div class="news-date">7 Oct 2026</div>
+  <div class="news-title">KBF Premier League: Thunder Rally Past KPA to Complete Three-Peat</div>
+  <p class="news-summary">Thunder beat KPA 74–70 in Game 3 at Kasarani Indoor Arena to sweep the Final 3–0. Tylor Ongwae scored 24 in the clincher; the title stretched Thunder&#39;s unbeaten domestic run to 90 matches over three seasons.</p>
+  <span class="link">Read on afrobasket.com →</span>
+</a>
+
+<a class="card news-item" href="https://www.afrobasket.com/Kenya/news/1039319/Thunder-signs-Chad-Bowie" target="_blank" rel="noopener">
+  <div class="news-date">1 Nov 2026</div>
+  <div class="news-title">Thunder signs Chad Bowie</div>
+  <p class="news-summary">Thunder signed Canadian guard Chad Bowie (188 cm, 82 kg, born 1996) for the 2027 season. He averaged 17.0 ppg, 6.4 rpg, 6.4 apg and 2.0 spg in 16 games for Kepler in Rwanda&#39;s RBL.</p>
+  <span class="link">Read on afrobasket.com →</span>
+</a>
+
+<a class="card news-item" href="https://www.afrobasket.com/Kenya/news/1032383/NAIROBI-CITY-THUNDERKPA-DOCKER-SET-UP-A-BLOCKBUSTER-KNBL-PLAYOFFS-FINALS" target="_blank" rel="noopener">
+  <div class="news-date">23 Sep 2026</div>
+  <div class="news-title">Nairobi City Thunder, KPA Docker set up a blockbuster KNBL playoffs finals</div>
+  <p class="news-summary">Both giants swept their semifinals 3–0 — Thunder past Stanbic Shields and KPA past Equity Dumas — to set up a third straight Finals meeting.</p>
+  <span class="link">Read on afrobasket.com →</span>
+</a>
+
+<a class="card news-item" href="https://www.afrobasket.com/Kenya/news/1029963/Strathmore-Blades-seek-KNBL-comeback-against-KPA-in-Mombasa" target="_blank" rel="noopener">
+  <div class="news-date">12 Sep 2026</div>
+  <div class="news-title">Strathmore Blades seek KNBL comeback against KPA in Mombasa</div>
+  <p class="news-summary">The Blades trailed their quarter-final series 0–1 after a 61–77 Game One loss in Nairobi and needed back-to-back wins in Mombasa to advance.</p>
+  <span class="link">Read on afrobasket.com →</span>
+</a>
+
+<a class="card news-item" href="https://www.afrobasket.com/Kenya/news/1027727/Three-Peat-Complete-City-Thunder-Head-Into-KNBL-Playoffs-Chasing-History" target="_blank" rel="noopener">
+  <div class="news-date">3 Sep 2026</div>
+  <div class="news-title">Three-Peat Complete: City Thunder Head Into KNBL Playoffs Chasing History</div>
+  <p class="news-summary">Thunder closed the regular season 22–0, completing a third consecutive undefeated regular season before entering the playoffs.</p>
+  <span class="link">Read on afrobasket.com →</span>
+</a>
+
+<a class="card news-item" href="https://www.afrobasket.com/Kenya/news/989831/Wolfpacks-endure-demanding-stretch-as-Oluoch-cites-growth-amid-setbacks" target="_blank" rel="noopener">
+  <div class="news-date">9 May 2026</div>
+  <div class="news-title">Wolfpacks endure demanding stretch as Oluoch cites growth amid setbacks</div>
+  <p class="news-summary">Coach Michael Oluoch pointed to resilience after ANU fell 47–64 to Strathmore Blades, 79–83 to Thunder and 67–77 to Ulinzi Warriors across three fixtures.</p>
+  <span class="link">Read on afrobasket.com →</span>
+</a>
+
+<a class="card news-item" href="https://www.afrobasket.com/Kenya/news/979737/ANU-Wolfpacks-set-tone-for-new-season-with-Dumas-victory" target="_blank" rel="noopener">
+  <div class="news-date">25 Feb 2026</div>
+  <div class="news-title">ANU Wolfpacks set tone for new season with Dumas victory</div>
+  <p class="news-summary">ANU Wolfpacks edged Equity Dumas 69–64 in their opening fixture of the 2026 Premier League at the Africa Nazarene University Grounds.</p>
+  <span class="link">Read on afrobasket.com →</span>
+</a>
+
+<a class="card news-item" href="https://www.afrobasket.com/Kenya/news/974833/Nairobi-City-Thunder-Secure-Back-to-Back-BAL-Qualification-with-Dominant-94-84-Victory" target="_blank" rel="noopener">
+  <div class="news-date">14 Jan 2026</div>
+  <div class="news-title">Nairobi City Thunder Secure Back-to-Back BAL Qualification with Dominant 94-84 Victory</div>
+  <p class="news-summary">Thunder beat South Africa&#39;s Johannesburg Giants 94–84 at Kasarani Indoor Arena to win the East Division Elite 16 title and qualify for the 2026 Basketball Africa League.</p>
+  <span class="link">Read on afrobasket.com →</span>
+</a>
+
+
+<div class="card">
+  <div class="section-head inline">
+    <h2>Data source</h2>
+  </div>
+  <p class="prose" style="margin:0">
+    KNBL standings, playoff results, awards, the Nairobi City Thunder roster, transfers, league history and the
+    2025 season are from
+    <a href="https://www.afrobasket.com/kenya/basketball-premier-league.aspx" target="_blank" rel="noopener">afrobasket.com</a>
+    (Eurobasket Inc.), accessed 2026-12-26. Standings last updated 3 Sep 2026.
+    News entries are paraphrased summaries that link to the original articles. No league-wide player stat table is
+    published there, so none is shown.
+  </p>
+  <div class="chip-row">
+    <a class="chip" href="https://www.afrobasket.com/kenya/basketball-premier-league.aspx" target="_blank" rel="noopener">League page</a>
+    <a class="chip" href="https://www.afrobasket.com/Kenya/basketball-Premier-League-History.aspx" target="_blank" rel="noopener">History</a>
+    <a class="chip" href="https://www.afrobasket.com/Kenya/basketball-Premier-League-Teams.aspx" target="_blank" rel="noopener">Teams</a>
+    <a class="chip" href="https://www.afrobasket.com/Kenya/basketball-premier-league_2025.aspx" target="_blank" rel="noopener">2025 season</a>
+    <a class="chip" href="https://www.afrobasket.com/Kenya/basketball.aspx" target="_blank" rel="noopener">Kenya hub</a>
+  </div>
+</div>
+
+<p class="foot">Umoja Basketball App · KNBL data via afrobasket.com</p>
+
+    </main>
+
+    <nav class="tabbar">
+      <a class="tab " href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        Home
+      </a>
+      <a class="tab active" href="league.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 4h10v4a5 5 0 0 1-10 0z"/>
+          <path d="M7 6H4v1a3 3 0 0 0 3 3"/>
+          <path d="M17 6h3v1a3 3 0 0 1-3 3"/>
+          <path d="M12 13v4"/>
+          <path d="M8 21h8"/>
+        </svg>
+        League
+      </a>
+      <a class="tab" href="index.html#games">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="3.5" y="5" width="17" height="15" rx="2.5"/>
+          <path d="M3.5 9.5h17M8 3v4M16 3v4"/>
+        </svg>
+        Games
+      </a>
+      <a class="tab " href="fantasy.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 4h8v4a4 4 0 0 1-8 0z"/>
+          <path d="M8 5H5v2a3 3 0 0 0 3 3"/>
+          <path d="M16 5h3v2a3 3 0 0 1-3 3"/>
+          <path d="M12 12v4"/>
+          <path d="M10 16h4l.6 4h-5.2z"/>
+        </svg>
+        Fantasy
+      </a>
+      <a class="tab " href="index.html#picks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="8.5"/>
+          <circle cx="12" cy="12" r="3.5"/>
+        </svg>
+        Picks
+      </a>
+      <a class="tab " href="store.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v11"/>
+          <path d="M8 10.5 12 14.5l4-4"/>
+          <path d="M5 17.5v1A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-1"/>
+        </svg>
+        Store
+      </a>
+      <a class="tab " href="me.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="8.5" r="3.5"/>
+          <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+        </svg>
+        Profile
+      </a>
+    </nav>
+  </div>
+  <script src="static/pages-demo.js"></script>
+  <script src="static/app.js" defer></script>
+</body>
+</html>

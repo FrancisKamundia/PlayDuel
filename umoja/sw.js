@@ -1,6 +1,6 @@
 // Umoja Basketball App service worker — app-shell caching + offline fallback.
 // Bump CACHE_VERSION when shell assets change.
-const CACHE_VERSION = "umoja-v2";
+const CACHE_VERSION = "umoja-v3";
 const PRECACHE = [
   "./",
   "./index.html",
