@@ -1,5 +1,5 @@
 /* PlayDuel service worker — precache the whole app shell for offline play */
-const VERSION = 'playduel-v1.3.0';
+const VERSION = 'playduel-v1.3.1';
 const ASSETS = [
   './',
   './index.html',
@@ -64,6 +64,7 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf('/umoja/') !== -1) return; // hosted Umoja app has its own service worker
 
   if (req.mode === 'navigate') {
     // Pages carry query params (?g=, ?m=) handled in JS — serve the cached shell.

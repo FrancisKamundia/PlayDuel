@@ -4,7 +4,7 @@
   const PD = window.PD = window.PD || {};
 
   /* Single swap point for the Umoja Basketball App live URL. */
-  const UMOJA_BASKETBALL_URL = 'https://enquiry-command-projected-cheque.trycloudflare.com';
+  const UMOJA_BASKETBALL_URL = 'https://franciskamundia.github.io/PlayDuel/umoja/';
 
   PD.APPS = [
     {

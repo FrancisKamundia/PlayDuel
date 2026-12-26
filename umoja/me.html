@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e14">
+  <meta name="description" content="Live scores, box scores and free pick'em for the Kenya National Basketball League.">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Umoja Basketball">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon-180.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="static/icons/favicon-48.png">
+  <title>Profile · KNB</title>
+  <link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18"/>
+            <path d="M12 3v18"/>
+            <path d="M5.6 5.6c3.6 3.6 3.6 9.2 0 12.8"/>
+            <path d="M18.4 5.6c-3.6 3.6-3.6 9.2 0 12.8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Umoja</strong>
+          <small>Basketball App</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="install-app" class="install-btn" type="button" hidden>Install</button>
+        <span class="live-dot"></span>
+        <span class="tiny">Live</span>
+      </div>
+    </header>
+
+    
+    <div class="demo-banner" role="note">
+      Demo build — fictional data. Sign-in uses a demo code and is not a real account. Static preview — sign-in, free bets and squads are kept in this browser only.
+    </div>
+    
+
+    <main class="content">
+      
+<section class="hero">
+  <div class="eyebrow">Your account</div>
+  <h1>Sign in</h1>
+  <p class="sub">One account per phone number — no passwords, and it's the same identity you'll use for Fantasy and the Matchday Predictor.</p>
+</section>
+
+<section class="card" id="auth-card">
+  <label class="field-label" for="phone">Phone number</label>
+  <div class="field">
+    <span class="prefix">+254</span>
+    <input id="phone" type="tel" inputmode="numeric" placeholder="712 345 678" autocomplete="tel">
+  </div>
+  <button class="btn" type="button" id="send-code">Send code</button>
+
+  <div id="code-step" hidden>
+    <label class="field-label" for="otp-code" style="margin-top:14px">Verification code</label>
+    <div class="field">
+      <span class="prefix">#</span>
+      <input id="otp-code" type="tel" inputmode="numeric" placeholder="6-digit code" maxlength="8" autocomplete="one-time-code">
+    </div>
+    <button class="btn" type="button" id="verify-code">Verify &amp; sign in</button>
+  </div>
+
+  <p class="lock-note"><span class="lock"></span> OTP delivery is stubbed in this demo build.</p>
+  <p class="tiny" id="auth-msg" role="status"></p>
+</section>
+
+<section class="card stat-grid">
+  <div class="stat"><span class="stat-value" id="me-points">—</span><span class="stat-label">Points</span></div>
+  <div class="stat"><span class="stat-value" id="me-picks">—</span><span class="stat-label">Picks</span></div>
+  <div class="stat"><span class="stat-value" id="me-balance">—</span><span class="stat-label">Coins</span></div>
+</section>
+
+<section class="card menu">
+  <a class="menu-row" href="fantasy.html"><span>Fantasy KNB</span><span class="chev">›</span></a>
+  <a class="menu-row" href="store.html"><span>Get the app</span><span class="chev">›</span></a>
+  <a class="menu-row" href="privacy.html"><span>Privacy policy</span><span class="chev">›</span></a>
+  <a class="menu-row" href="#" id="sign-out" hidden><span>Sign out</span><span class="chev">›</span></a>
+</section>
+
+<p class="foot">Umoja Basketball App · KNB Matchday demo · <a class="link" href="store.html">Get the app</a></p>
+
+    </main>
+
+    <nav class="tabbar">
+      <a class="tab " href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        Home
+      </a>
+      <a class="tab" href="index.html#games">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="3.5" y="5" width="17" height="15" rx="2.5"/>
+          <path d="M3.5 9.5h17M8 3v4M16 3v4"/>
+        </svg>
+        Games
+      </a>
+      <a class="tab " href="fantasy.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 4h8v4a4 4 0 0 1-8 0z"/>
+          <path d="M8 5H5v2a3 3 0 0 0 3 3"/>
+          <path d="M16 5h3v2a3 3 0 0 1-3 3"/>
+          <path d="M12 12v4"/>
+          <path d="M10 16h4l.6 4h-5.2z"/>
+        </svg>
+        Fantasy
+      </a>
+      <a class="tab " href="index.html#picks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="8.5"/>
+          <circle cx="12" cy="12" r="3.5"/>
+        </svg>
+        Picks
+      </a>
+      <a class="tab " href="store.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v11"/>
+          <path d="M8 10.5 12 14.5l4-4"/>
+          <path d="M5 17.5v1A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-1"/>
+        </svg>
+        Store
+      </a>
+      <a class="tab active" href="me.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="8.5" r="3.5"/>
+          <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+        </svg>
+        Profile
+      </a>
+    </nav>
+  </div>
+  <script src="static/pages-demo.js"></script>
+  <script src="static/app.js" defer></script>
+</body>
+</html>

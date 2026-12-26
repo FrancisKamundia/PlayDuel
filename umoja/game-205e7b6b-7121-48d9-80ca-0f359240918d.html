@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e14">
+  <meta name="description" content="Live scores, box scores and free pick'em for the Kenya National Basketball League.">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Umoja Basketball">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon-180.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="static/icons/favicon-48.png">
+  <title>DAW vs DHO · KNB</title>
+  <link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18"/>
+            <path d="M12 3v18"/>
+            <path d="M5.6 5.6c3.6 3.6 3.6 9.2 0 12.8"/>
+            <path d="M18.4 5.6c-3.6 3.6-3.6 9.2 0 12.8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Umoja</strong>
+          <small>Basketball App</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="install-app" class="install-btn" type="button" hidden>Install</button>
+        <span class="live-dot"></span>
+        <span class="tiny">Live</span>
+      </div>
+    </header>
+
+    
+    <div class="demo-banner" role="note">
+      Demo build — fictional data. Sign-in uses a demo code and is not a real account. Static preview — sign-in, free bets and squads are kept in this browser only.
+    </div>
+    
+
+    <main class="content">
+      
+<a class="back" href="index.html">← Matchday</a>
+
+<section class="card score-card">
+  <div class="score-top">
+    <span class="pill scheduled">
+      
+      Upcoming
+    </span>
+    <span class="muted tiny">Demo Arena</span>
+  </div>
+
+  <div class="matchup">
+    <div class="side">
+      <div class="badge" style="--c: #ffb648">DAW</div>
+      <div class="tname">DAW</div>
+      <div class="tfull">Demo Away</div>
+    </div>
+    <div class="mid">
+      
+        <div class="vs">VS</div>
+        <div class="chip" data-countdown="2026-12-28T06:06:58.633716+00:00">soon</div>
+      
+    </div>
+    <div class="side">
+      <div class="badge" style="--c: #a855f7">DHO</div>
+      <div class="tname">DHO</div>
+      <div class="tfull">Demo Home</div>
+    </div>
+  </div>
+
+  
+
+  <div class="card-foot">
+    <span class="muted tiny">Mon 28 Dec · 09:06 EAT</span>
+    <span class="pill tiny community">
+      Community data
+    </span>
+  </div>
+</section>
+
+<section class="card" id="picks">
+  <div class="section-head inline">
+    <h2>Make your picks</h2>
+    <span class="tiny muted">+3 · +2 · +4 pts</span>
+  </div>
+
+  
+  <div class="market">
+    <div class="market-head"><span>Winner</span><span class="pts">3 pts</span></div>
+    <div class="pick-group">
+      <button class="pick" type="button" data-selection="71a00fee-5de4-4104-b3f2-25e2e8f75a75">
+        DAW <small>home</small>
+      </button>
+      <button class="pick" type="button" data-selection="6081c6a4-57a9-4112-9c52-09c2d158d0e8">
+        DHO <small>away</small>
+      </button>
+    </div>
+  </div>
+
+  <div class="market">
+    <div class="market-head"><span>Winning margin</span><span class="pts">2 pts</span></div>
+    <div class="pick-group pick-grid">
+      
+      <button class="pick" type="button" data-selection="1-5">1-5 pts</button>
+      
+      <button class="pick" type="button" data-selection="6-10">6-10 pts</button>
+      
+      <button class="pick" type="button" data-selection="11-20">11-20 pts</button>
+      
+      <button class="pick" type="button" data-selection="21+">21+ pts</button>
+      
+    </div>
+  </div>
+
+  <div class="market">
+    <div class="market-head"><span>Top scorer</span><span class="pts">4 pts</span></div>
+    <div class="pick-group pick-grid">
+      
+      <button class="pick" type="button" data-selection="fabfc73c-10c0-48c1-a1fd-b0f801ee6ea4">
+        Demo Away #4 <small>DAW · #4</small>
+      </button>
+      
+      <button class="pick" type="button" data-selection="9fbace23-58e8-404a-9c5a-54cd70717e8e">
+        Demo Away #5 <small>DAW · #5</small>
+      </button>
+      
+      <button class="pick" type="button" data-selection="c277cbb9-4c62-468d-86d9-ec100a2f49ee">
+        Demo Away #6 <small>DAW · #6</small>
+      </button>
+      
+      <button class="pick" type="button" data-selection="8c75dd67-8127-447e-8221-762426559d96">
+        Demo Away #7 <small>DAW · #7</small>
+      </button>
+      
+      <button class="pick" type="button" data-selection="8cd705d3-49c1-4e90-8f8c-6e25e36af617">
+        Demo Away #8 <small>DAW · #8</small>
+      </button>
+      
+      <button class="pick" type="button" data-selection="0201d074-4337-4fa8-9a27-5cd7f8ddb859">
+        Demo Home #4 <small>DHO · #4</small>
+      </button>
+      
+      <button class="pick" type="button" data-selection="1230db94-dc07-4702-af36-94b0c37700a7">
+        Demo Home #5 <small>DHO · #5</small>
+      </button>
+      
+      <button class="pick" type="button" data-selection="f7020b4a-5623-4b6c-82df-79b4378670d8">
+        Demo Home #6 <small>DHO · #6</small>
+      </button>
+      
+      <button class="pick" type="button" data-selection="5093c527-6c3c-4fff-b52b-089ca308b7a6">
+        Demo Home #7 <small>DHO · #7</small>
+      </button>
+      
+      <button class="pick" type="button" data-selection="bd41ca84-bf15-44f5-a393-6a0ad29dec3e">
+        Demo Home #8 <small>DHO · #8</small>
+      </button>
+      
+    </div>
+  </div>
+
+  <p class="lock-note"><span class="lock"></span> Picks lock at tip-off · Mon 28 Dec · 09:06 EAT</p>
+  
+</section>
+
+
+<section class="card" id="predictor" data-predictor-game="205e7b6b-7121-48d9-80ca-0f359240918d">
+  <div class="section-head inline">
+    <h2>Matchday Predictor</h2>
+    <span class="chip">Virtual coins</span>
+  </div>
+  <p class="tiny muted predictor-balance">Balance: <strong id="predictor-balance">—</strong> coins</p>
+
+  <div class="market">
+    <div class="market-head"><span>Winner</span><span class="tiny muted">2-way</span></div>
+    <div class="pick-group" data-bet-group="winner">
+      <button class="pick" type="button" data-bet-market="winner"
+        data-bet-selection="71a00fee-5de4-4104-b3f2-25e2e8f75a75"
+        data-bet-odds="7.62">
+        DAW <small>×7.62</small>
+      </button>
+      <button class="pick" type="button" data-bet-market="winner"
+        data-bet-selection="6081c6a4-57a9-4112-9c52-09c2d158d0e8"
+        data-bet-odds="1.08">
+        DHO <small>×1.08</small>
+      </button>
+    </div>
+  </div>
+
+  <div class="market">
+    <div class="market-head"><span>Total points</span><span class="tiny muted">line 118.5</span></div>
+    <div class="pick-group" data-bet-group="total">
+      <button class="pick" type="button" data-bet-market="total" data-bet-selection="over"
+        data-bet-odds="1.89">
+        Over 118.5 <small>×1.89</small>
+      </button>
+      <button class="pick" type="button" data-bet-market="total" data-bet-selection="under"
+        data-bet-odds="1.89">
+        Under 118.5 <small>×1.89</small>
+      </button>
+    </div>
+  </div>
+
+  <label class="field-label" for="predictor-stake">Stake (coins)</label>
+  <div class="field">
+    <span class="prefix">◈</span>
+    <input id="predictor-stake" type="number" min="1" max="1000" step="1" value="50" inputmode="numeric">
+  </div>
+  <button class="btn" type="button" id="place-bet">Place free bet</button>
+  <p class="lock-note"><span class="lock"></span> Virtual coins only. No money, no purchases, no cash-out. Odds include a disclosed 6% bookmaker margin.</p>
+  <p class="tiny" id="predictor-msg" role="status"></p>
+</section>
+
+
+
+<section class="card">
+  <div class="section-head inline"><h2>Box score</h2></div>
+  <div class="closed">
+    <p>Not available yet.</p>
+    <span class="tiny muted">Stats appear once the scorer finalizes this game.</span>
+  </div>
+</section>
+
+
+    </main>
+
+    <nav class="tabbar">
+      <a class="tab active" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        Home
+      </a>
+      <a class="tab" href="index.html#games">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="3.5" y="5" width="17" height="15" rx="2.5"/>
+          <path d="M3.5 9.5h17M8 3v4M16 3v4"/>
+        </svg>
+        Games
+      </a>
+      <a class="tab " href="fantasy.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 4h8v4a4 4 0 0 1-8 0z"/>
+          <path d="M8 5H5v2a3 3 0 0 0 3 3"/>
+          <path d="M16 5h3v2a3 3 0 0 1-3 3"/>
+          <path d="M12 12v4"/>
+          <path d="M10 16h4l.6 4h-5.2z"/>
+        </svg>
+        Fantasy
+      </a>
+      <a class="tab " href="index.html#picks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="8.5"/>
+          <circle cx="12" cy="12" r="3.5"/>
+        </svg>
+        Picks
+      </a>
+      <a class="tab " href="store.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v11"/>
+          <path d="M8 10.5 12 14.5l4-4"/>
+          <path d="M5 17.5v1A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-1"/>
+        </svg>
+        Store
+      </a>
+      <a class="tab " href="me.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="8.5" r="3.5"/>
+          <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+        </svg>
+        Profile
+      </a>
+    </nav>
+  </div>
+  <script src="static/pages-demo.js"></script>
+  <script src="static/app.js" defer></script>
+</body>
+</html>

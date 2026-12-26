@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e14">
+  <meta name="description" content="Live scores, box scores and free pick'em for the Kenya National Basketball League.">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Umoja Basketball">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon-180.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="static/icons/favicon-48.png">
+  <title>Get the app · KNB</title>
+  <link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18"/>
+            <path d="M12 3v18"/>
+            <path d="M5.6 5.6c3.6 3.6 3.6 9.2 0 12.8"/>
+            <path d="M18.4 5.6c-3.6 3.6-3.6 9.2 0 12.8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Umoja</strong>
+          <small>Basketball App</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="install-app" class="install-btn" type="button" hidden>Install</button>
+        <span class="live-dot"></span>
+        <span class="tiny">Live</span>
+      </div>
+    </header>
+
+    
+    <div class="demo-banner" role="note">
+      Demo build — fictional data. Sign-in uses a demo code and is not a real account. Static preview — sign-in, free bets and squads are kept in this browser only.
+    </div>
+    
+
+    <main class="content">
+      
+<a class="back" href="index.html">← Matchday</a>
+
+<section class="hero">
+  <div class="eyebrow">Get Umoja</div>
+  <h1>Install the app</h1>
+  <p class="sub">Same matchday app on Android and iPhone.</p>
+</section>
+
+<div class="card store-hero">
+  <img class="store-icon" src="static/store/icon-512.png" alt="Umoja Basketball App icon">
+  <div class="store-hero-body">
+    <div class="store-name">Umoja Basketball App</div>
+    <div class="tiny muted">KNB Matchday · Free · No ads</div>
+    <div class="store-status">
+      <span class="pill final">PWA ready</span>
+      <span class="pill tiny muted">Install from browser</span>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+  This build ships as an installable web app. Use the <strong>Install</strong> button in the
+  top bar to add it to your home screen. Native store builds are ready to compile from
+  <code>mobile/</code> — see status on each listing below.
+</div>
+
+<!-- Play-style listing -->
+<div class="card listing">
+  <div class="listing-head">
+    <img class="store-icon sm" src="static/store/icon-512.png" alt="">
+    <div class="listing-title">
+      <div class="store-name">Umoja Basketball App</div>
+      <div class="tiny muted">Umoja · Sports · 13+</div>
+    </div>
+    <span class="pill tiny">Play</span>
+  </div>
+
+  <img class="feature" src="static/store/feature.png" alt="Feature graphic">
+
+  <p class="listing-desc">
+    Live scores, box scores and free pick'em for KNB basketball. Call the winner, the margin and
+    the top scorer before tip-off — picks score themselves when the official box score lands.
+  </p>
+
+  <div class="shot-strip">
+    <img src="static/store/shot-1.png" alt="Home screen">
+    <img src="static/store/shot-2.png" alt="Picks screen">
+    <img src="static/store/shot-3.png" alt="Box score screen">
+    <img src="static/store/shot-4.png" alt="Profile screen">
+  </div>
+
+  <ul class="feat">
+    <li>Live scores &amp; period lines</li>
+    <li>Official box scores with +/–</li>
+    <li>Free pick'em &amp; fan leagues</li>
+    <li>Works offline once installed</li>
+  </ul>
+
+  <div class="listing-foot">
+    <span class="pill tiny official">Source ready</span>
+    <span class="pill tiny muted">Needs signing · AAB</span>
+  </div>
+</div>
+
+<!-- App Store-style listing -->
+<div class="card listing">
+  <div class="listing-head">
+    <img class="store-icon sm" src="static/store/icon-512.png" alt="">
+    <div class="listing-title">
+      <div class="store-name">Umoja Basketball App</div>
+      <div class="tiny muted">Live KNB scores &amp; free picks</div>
+    </div>
+    <span class="pill tiny">iOS</span>
+  </div>
+
+  <div class="shot-strip">
+    <img src="static/store/shot-1.png" alt="Home screen">
+    <img src="static/store/shot-2.png" alt="Picks screen">
+    <img src="static/store/shot-3.png" alt="Box score screen">
+  </div>
+
+  <p class="listing-desc">
+    Follow every fixture with live scores and full box scores. Make free picks and climb the
+    leaderboard. Built for the Kenya National Basketball League.
+  </p>
+
+  <div class="privacy-row">
+    <span class="pill tiny muted">No tracking</span>
+    <span class="pill tiny muted">No ads</span>
+    <span class="pill tiny muted">4+ rating</span>
+  </div>
+
+  <div class="listing-foot">
+    <span class="pill tiny official">Source ready</span>
+    <span class="pill tiny muted">Needs signing · IPA</span>
+  </div>
+</div>
+
+<p class="foot"><a class="link" href="privacy.html">Privacy policy</a> · Binaries build from <code>mobile/</code></p>
+
+    </main>
+
+    <nav class="tabbar">
+      <a class="tab " href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        Home
+      </a>
+      <a class="tab" href="index.html#games">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="3.5" y="5" width="17" height="15" rx="2.5"/>
+          <path d="M3.5 9.5h17M8 3v4M16 3v4"/>
+        </svg>
+        Games
+      </a>
+      <a class="tab " href="fantasy.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 4h8v4a4 4 0 0 1-8 0z"/>
+          <path d="M8 5H5v2a3 3 0 0 0 3 3"/>
+          <path d="M16 5h3v2a3 3 0 0 1-3 3"/>
+          <path d="M12 12v4"/>
+          <path d="M10 16h4l.6 4h-5.2z"/>
+        </svg>
+        Fantasy
+      </a>
+      <a class="tab " href="index.html#picks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="8.5"/>
+          <circle cx="12" cy="12" r="3.5"/>
+        </svg>
+        Picks
+      </a>
+      <a class="tab active" href="store.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v11"/>
+          <path d="M8 10.5 12 14.5l4-4"/>
+          <path d="M5 17.5v1A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-1"/>
+        </svg>
+        Store
+      </a>
+      <a class="tab " href="me.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="8.5" r="3.5"/>
+          <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+        </svg>
+        Profile
+      </a>
+    </nav>
+  </div>
+  <script src="static/pages-demo.js"></script>
+  <script src="static/app.js" defer></script>
+</body>
+</html>

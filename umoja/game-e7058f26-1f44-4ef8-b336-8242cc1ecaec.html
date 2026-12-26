@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e14">
+  <meta name="description" content="Live scores, box scores and free pick'em for the Kenya National Basketball League.">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Umoja Basketball">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon-180.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="static/icons/favicon-48.png">
+  <title>DHO vs DAW · KNB</title>
+  <link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18"/>
+            <path d="M12 3v18"/>
+            <path d="M5.6 5.6c3.6 3.6 3.6 9.2 0 12.8"/>
+            <path d="M18.4 5.6c-3.6 3.6-3.6 9.2 0 12.8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Umoja</strong>
+          <small>Basketball App</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="install-app" class="install-btn" type="button" hidden>Install</button>
+        <span class="live-dot"></span>
+        <span class="tiny">Live</span>
+      </div>
+    </header>
+
+    
+    <div class="demo-banner" role="note">
+      Demo build — fictional data. Sign-in uses a demo code and is not a real account. Static preview — sign-in, free bets and squads are kept in this browser only.
+    </div>
+    
+
+    <main class="content">
+      
+<a class="back" href="index.html">← Matchday</a>
+
+<section class="card score-card">
+  <div class="score-top">
+    <span class="pill final">
+      
+      Final
+    </span>
+    <span class="muted tiny">Demo Arena</span>
+  </div>
+
+  <div class="matchup">
+    <div class="side">
+      <div class="badge" style="--c: #a855f7">DHO</div>
+      <div class="tname">DHO</div>
+      <div class="tfull">Demo Home</div>
+    </div>
+    <div class="mid">
+      
+        <div class="scoreline">
+          <span>62</span><i>–</i><span>56</span>
+        </div>
+      
+    </div>
+    <div class="side">
+      <div class="badge" style="--c: #ffb648">DAW</div>
+      <div class="tname">DAW</div>
+      <div class="tfull">Demo Away</div>
+    </div>
+  </div>
+
+  
+  <div class="periods">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th>
+          <th class="tot">T</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="pside">DHO</td>
+          <td>13</td><td>13</td><td>16</td><td>20</td>
+          <td class="tot">62</td>
+        </tr>
+        <tr>
+          <td class="pside">DAW</td>
+          <td>14</td><td>16</td><td>12</td><td>14</td>
+          <td class="tot">56</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+
+  <div class="card-foot">
+    <span class="muted tiny">Sat 26 Dec · 06:06 EAT</span>
+    <span class="pill tiny official">
+      Official data
+    </span>
+  </div>
+</section>
+
+<section class="card" id="picks">
+  <div class="section-head inline">
+    <h2>Make your picks</h2>
+    <span class="tiny muted">+3 · +2 · +4 pts</span>
+  </div>
+
+  
+  <div class="closed">
+    <p>Picks are closed for this game.</p>
+    <span class="tiny muted">Scored automatically when the box score is final.</span>
+  </div>
+  
+</section>
+
+
+
+
+<section class="card">
+  <div class="section-head inline">
+    <h2>Box score</h2>
+    <span class="tiny muted">FG made/att · +/-</span>
+  </div>
+  
+<div class="team-block">
+  <div class="team-strip">
+    <div class="badge sm" style="--c: #a855f7">DHO</div>
+    <span class="ts-name">Demo Home</span>
+    <span class="ts-pts">62</span>
+  </div>
+  <table class="stats">
+    <thead>
+      <tr>
+        <th>#</th><th>Player</th><th>PTS</th><th>REB</th><th>AST</th><th>FG</th><th>+/–</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+<tr>
+  <td class="jersey">4</td>
+  <td class="pname">Demo Home #4<span class="starter">S</span></td>
+  <td class="num">22</td>
+  <td class="num">5</td>
+  <td class="num">5</td>
+  <td class="num dim">8/15</td>
+  <td class="num pos">
+    +6
+  </td>
+</tr>
+
+<tr>
+  <td class="jersey">5</td>
+  <td class="pname">Demo Home #5<span class="starter">S</span></td>
+  <td class="num">16</td>
+  <td class="num">5</td>
+  <td class="num">3</td>
+  <td class="num dim">6/12</td>
+  <td class="num pos">
+    +6
+  </td>
+</tr>
+
+<tr>
+  <td class="jersey">6</td>
+  <td class="pname">Demo Home #6<span class="starter">S</span></td>
+  <td class="num">9</td>
+  <td class="num">5</td>
+  <td class="num">6</td>
+  <td class="num dim">4/9</td>
+  <td class="num pos">
+    +6
+  </td>
+</tr>
+
+<tr>
+  <td class="jersey">7</td>
+  <td class="pname">Demo Home #7<span class="starter">S</span></td>
+  <td class="num">8</td>
+  <td class="num">9</td>
+  <td class="num">1</td>
+  <td class="num dim">3/7</td>
+  <td class="num pos">
+    +6
+  </td>
+</tr>
+
+<tr>
+  <td class="jersey">8</td>
+  <td class="pname">Demo Home #8<span class="starter">S</span></td>
+  <td class="num">7</td>
+  <td class="num">9</td>
+  <td class="num">0</td>
+  <td class="num dim">2/6</td>
+  <td class="num pos">
+    +6
+  </td>
+</tr>
+
+      
+    </tbody>
+  </table>
+</div>
+
+  
+<div class="team-block">
+  <div class="team-strip">
+    <div class="badge sm" style="--c: #ffb648">DAW</div>
+    <span class="ts-name">Demo Away</span>
+    <span class="ts-pts">56</span>
+  </div>
+  <table class="stats">
+    <thead>
+      <tr>
+        <th>#</th><th>Player</th><th>PTS</th><th>REB</th><th>AST</th><th>FG</th><th>+/–</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+<tr>
+  <td class="jersey">4</td>
+  <td class="pname">Demo Away #4<span class="starter">S</span></td>
+  <td class="num">20</td>
+  <td class="num">4</td>
+  <td class="num">4</td>
+  <td class="num dim">7/14</td>
+  <td class="num neg">
+    -6
+  </td>
+</tr>
+
+<tr>
+  <td class="jersey">5</td>
+  <td class="pname">Demo Away #5<span class="starter">S</span></td>
+  <td class="num">13</td>
+  <td class="num">6</td>
+  <td class="num">5</td>
+  <td class="num dim">5/11</td>
+  <td class="num neg">
+    -6
+  </td>
+</tr>
+
+<tr>
+  <td class="jersey">6</td>
+  <td class="pname">Demo Away #6<span class="starter">S</span></td>
+  <td class="num">10</td>
+  <td class="num">4</td>
+  <td class="num">2</td>
+  <td class="num dim">4/8</td>
+  <td class="num neg">
+    -6
+  </td>
+</tr>
+
+<tr>
+  <td class="jersey">7</td>
+  <td class="pname">Demo Away #7<span class="starter">S</span></td>
+  <td class="num">7</td>
+  <td class="num">8</td>
+  <td class="num">1</td>
+  <td class="num dim">3/7</td>
+  <td class="num neg">
+    -6
+  </td>
+</tr>
+
+<tr>
+  <td class="jersey">8</td>
+  <td class="pname">Demo Away #8<span class="starter">S</span></td>
+  <td class="num">6</td>
+  <td class="num">6</td>
+  <td class="num">0</td>
+  <td class="num dim">2/5</td>
+  <td class="num neg">
+    -6
+  </td>
+</tr>
+
+      
+    </tbody>
+  </table>
+</div>
+
+</section>
+
+
+    </main>
+
+    <nav class="tabbar">
+      <a class="tab active" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        Home
+      </a>
+      <a class="tab" href="index.html#games">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="3.5" y="5" width="17" height="15" rx="2.5"/>
+          <path d="M3.5 9.5h17M8 3v4M16 3v4"/>
+        </svg>
+        Games
+      </a>
+      <a class="tab " href="fantasy.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 4h8v4a4 4 0 0 1-8 0z"/>
+          <path d="M8 5H5v2a3 3 0 0 0 3 3"/>
+          <path d="M16 5h3v2a3 3 0 0 1-3 3"/>
+          <path d="M12 12v4"/>
+          <path d="M10 16h4l.6 4h-5.2z"/>
+        </svg>
+        Fantasy
+      </a>
+      <a class="tab " href="index.html#picks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="8.5"/>
+          <circle cx="12" cy="12" r="3.5"/>
+        </svg>
+        Picks
+      </a>
+      <a class="tab " href="store.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v11"/>
+          <path d="M8 10.5 12 14.5l4-4"/>
+          <path d="M5 17.5v1A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-1"/>
+        </svg>
+        Store
+      </a>
+      <a class="tab " href="me.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="8.5" r="3.5"/>
+          <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+        </svg>
+        Profile
+      </a>
+    </nav>
+  </div>
+  <script src="static/pages-demo.js"></script>
+  <script src="static/app.js" defer></script>
+</body>
+</html>

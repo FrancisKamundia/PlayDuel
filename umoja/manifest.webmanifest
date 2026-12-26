@@ -1,0 +1,75 @@
+{
+  "name": "Umoja Basketball App",
+  "short_name": "Umoja",
+  "description": "Live scores, box scores and free pick'em for the Kenya National Basketball League. Follow every game, make your picks, climb the fan leaderboard.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#070a0f",
+  "theme_color": "#0a0e14",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "sports",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "static/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "static/screenshots/home.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Matchday home"
+    },
+    {
+      "src": "static/screenshots/picks.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Make your picks"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Matchday",
+      "url": "./index.html",
+      "description": "Today's fixtures"
+    },
+    {
+      "name": "Picks",
+      "url": "./index.html#picks",
+      "description": "Make your picks"
+    },
+    {
+      "name": "Profile",
+      "url": "./me.html",
+      "description": "Your account"
+    }
+  ]
+}
