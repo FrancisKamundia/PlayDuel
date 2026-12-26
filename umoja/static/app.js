@@ -256,7 +256,7 @@
         var name = document.createElement("strong");
         name.textContent = p.name;
         var meta = document.createElement("small");
-        meta.textContent = p.team + " \u00b7 #" + p.jersey + " \u00b7 " + p.price.toFixed(1);
+        meta.textContent = (p.teamName || p.team) + " \u00b7 #" + p.jersey + " \u00b7 " + p.price.toFixed(1);
         main.appendChild(name);
         main.appendChild(meta);
 
@@ -304,6 +304,7 @@
         id: row.getAttribute("data-player-id"),
         name: row.getAttribute("data-player-name"),
         team: row.getAttribute("data-player-team"),
+        teamName: row.getAttribute("data-player-team-name"),
         price: parseFloat(row.getAttribute("data-player-price")),
         jersey: row.getAttribute("data-player-jersey")
       };
